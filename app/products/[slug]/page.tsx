@@ -22,24 +22,24 @@ export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const product = getProductBySlug(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const product = getProductBySlug((await params).slug);
   if (!product) return {};
   const preview = productImages[product.slug]?.hero;
   return pageSeo(`/products/${product.slug}`, product.seoTitle.split(' | ')[0], product.seoDescription,
     preview ? { url: preview, alt: `Illustrative application of ${product.name}` } : undefined);
 }
 
-export default function ProductDetailPage({
+export default async function ProductDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const product = getProductBySlug(params.slug);
+  const product = getProductBySlug((await params).slug);
   if (!product) notFound();
 
   const images = productImages[product.slug];

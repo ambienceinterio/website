@@ -22,12 +22,12 @@ export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const post = getPostBySlug(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const post = getPostBySlug((await params).slug);
   if (!post) return {};
   const metadata = pageSeo(`/blog/${post.slug}`, post.seoTitle.split(' | ')[0], post.seoDescription, {
     url: blogImages[post.slug] ?? siteImages.factoryInterior,
@@ -42,12 +42,12 @@ export function generateMetadata({
 // Pick a few FAQs relevant to the blog category
 const blogFAQs = faqs.slice(0, 4);
 
-export default function BlogPostPage({
+export default async function BlogPostPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const post = getPostBySlug(params.slug);
+  const post = getPostBySlug((await params).slug);
   if (!post) notFound();
 
   const image = blogImages[post.slug] ?? siteImages.factoryInterior;

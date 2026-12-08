@@ -7,7 +7,7 @@ import { DynamicImage } from '@/components/site/dynamic-image';
 import { serviceImages } from '@/config/images';
 import { absoluteUrl, businessId, factoryPhoto, pageSeo, seoServices, servicePath } from '@/config/seo';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
@@ -15,8 +15,9 @@ export function generateStaticParams() {
   return seoServices.map(({ slug }) => ({ slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const service = seoServices.find(({ slug }) => slug === params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const service = seoServices.find((item) => item.slug === slug);
   if (!service) notFound();
   return pageSeo(servicePath(service.slug), `${service.name} in Trivandrum`, service.seoDescription, {
     url: serviceImages[service.slug] ?? factoryPhoto,
@@ -24,8 +25,9 @@ export function generateMetadata({ params }: Props): Metadata {
   });
 }
 
-export default function ServicePage({ params }: Props) {
-  const service = seoServices.find(({ slug }) => slug === params.slug);
+export default async function ServicePage({ params }: Props) {
+  const { slug } = await params;
+  const service = seoServices.find((item) => item.slug === slug);
   if (!service) notFound();
   const path = servicePath(service.slug);
   const image = serviceImages[service.slug];

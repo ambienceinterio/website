@@ -17,6 +17,8 @@ export function HeroHeadline() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // Keep the first client render identical to the server-rendered headline.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let timer: number | undefined;
