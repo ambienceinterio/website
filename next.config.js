@@ -1,6 +1,6 @@
 ﻿/** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: { loader: 'custom', loaderFile: './src/config/image-loader.ts' },
+  images: { unoptimized: true },
   async headers() {
     return [{
       source: '/images/:path*.webp',

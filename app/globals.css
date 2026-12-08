@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Ambience Interior Factory — Official Brand Palette */
+    --background: 0 0% 100%;            /* #FFFFFF */
+    --foreground: 0 0% 6.7%;            /* #111111 */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 6.7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 6.7%;
+
+    /* Primary = brand teal #2C9C9D */
+    --primary: 181 57% 39%;
+    --primary-foreground: 0 0% 100%;    /* white on teal */
+    --primary-dark: 175 63% 26%;        /* #176F70 */
+
+    /* Secondary = light background #F6F7F7 */
+    --secondary: 180 5% 96.5%;
+    --secondary-foreground: 0 0% 6.7%;
+
+    /* Muted text = #5F6666 */
+    --muted: 180 5% 96.5%;
+    --muted-foreground: 180 4.8% 38.8%;
+
+    /* Accent = teal tint for subtle highlights */
+    --accent: 181 57% 94%;
+    --accent-foreground: 175 63% 26%;
+
+    /* Gold accent #F4C542 */
+    --gold: 45 87% 61%;
+    --gold-foreground: 0 0% 6.7%;
+
+    /* Charcoal for dark sections #1A1A1A */
+    --charcoal: 0 0% 10.2%;
+    --charcoal-foreground: 0 0% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Border = #E5E8E8 */
+    --border: 180 7.5% 90%;
+    --input: 180 7.5% 90%;
+    --ring: 181 57% 39%;               /* teal focus ring */
+    --radius: 0.25rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+  /* Teal focus rings for keyboard navigation */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .container-px {
+    @apply px-5 sm:px-8 lg:px-12;
+  }
+  .container-wide {
+    @apply mx-auto w-full max-w-[1440px] container-px;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.2em];
+    color: hsl(var(--primary-dark));
+  }
+  .eyebrow-neutral {
+    @apply text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground;
+  }
+  .heading-xl {
+    @apply font-semibold tracking-tight;
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .heading-lg {
+    @apply font-semibold tracking-tight;
+    font-size: clamp(2rem, 4.5vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .heading-md {
+    @apply font-semibold tracking-tight;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .heading-sm {
+    @apply text-xl font-semibold tracking-tight sm:text-2xl;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .text-teal { color: hsl(var(--primary)); }
+  .bg-teal { background-color: hsl(var(--primary)); }
+  .bg-charcoal { background-color: hsl(var(--charcoal)); }
+  .text-charcoal-foreground { color: hsl(var(--charcoal-foreground)); }
+  .bg-gold { background-color: hsl(var(--gold)); }
+  .border-teal { border-color: hsl(var(--primary)); }
+}
+
+/* Premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.4);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.6);
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Use the logo's blue-teal on the homepage sections below the hero. */
+.home-content {
+  --home-blue: #0b7180;
+  --home-ink: #153e50;
+  --home-wash: #eef6f7;
+  --charcoal: 198 58% 20%;
+}
+
+.home-content > section:not(.bg-charcoal) :is(.heading-lg, .heading-md) {
+  color: var(--home-ink);
+}
+
+.home-content > section:not(.bg-charcoal) .eyebrow {
+  color: var(--home-blue);
+}
+
+.home-content > section:nth-of-type(even):not(.bg-charcoal) {
+  background-color: var(--home-wash);
+}
