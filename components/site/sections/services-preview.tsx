@@ -1,7 +1,9 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Reveal } from '@/components/site/reveal';
-import { ArrowRight } from 'lucide-react';
-import { services } from '@/data/services';
+import { ArrowRight, ChevronDown } from 'lucide-react';
+import { serviceImages } from '@/config/images';
+import { services, type Service } from '@/data/services';
 
 // Order the six primary manufacturing capabilities
 const featuredServiceSlugs = [
@@ -13,62 +15,70 @@ const featuredServiceSlugs = [
   'mini-fixing',
 ];
 
+function ServiceGrid({ items }: { items: Service[] }) {
+  return (
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {items.map((service, i) => (
+        <Reveal key={service.slug} delay={i * 0.06} className="h-full">
+          <Link
+            href={`/services/${service.slug}`}
+            className="group flex h-full flex-col rounded-2xl border border-border bg-white p-2 shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-dark"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-secondary">
+              <Image
+                src={serviceImages[service.slug]}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+              />
+            </div>
+            <div className="flex flex-1 flex-col px-4 pb-3 pt-5 sm:px-5">
+              <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+                {service.name}
+              </h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                {service.shortDescription}
+              </p>
+              <span className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-3 text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">
+                Learn more
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-secondary transition-colors group-hover:bg-primary-dark group-hover:text-white">
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </span>
+              </span>
+            </div>
+          </Link>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
 export function ServicesPreviewSection() {
   const featuredServices = featuredServiceSlugs
-    .map((slug) => services.find((s) => s.slug === slug))
-    .filter(Boolean);
+    .map((slug) => services.find((service) => service.slug === slug))
+    .filter((service): service is Service => service !== undefined);
 
   return (
     <section className="border-b border-border bg-secondary/20 py-20 sm:py-28">
       <div className="container-wide">
         <Reveal>
-          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-            <div>
-              <p className="eyebrow">Services</p>
-              <h2 className="heading-lg mt-3">Manufacturing Capabilities</h2>
-            </div>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-foreground transition-colors hover:text-teal"
-            >
-              View All Services
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
+          <p className="eyebrow">Services</p>
+          <h2 className="heading-lg mt-3">Manufacturing Capabilities</h2>
         </Reveal>
-
-        {/* Strict 3-column desktop, 2-column tablet, 1-column mobile grid with identical card heights */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {featuredServices.map((service, i) => {
-            if (!service) return null;
-            return (
-              <Reveal key={service.slug} delay={i * 0.06} className="h-full">
-                <Link
-                  href={`/services#${service.slug}`}
-                  className="group flex h-full flex-col justify-between border border-border bg-white p-8 transition-all hover:border-foreground/40 sm:p-9"
-                >
-                  <div className="flex flex-1 flex-col">
-                    <span className="text-xs font-semibold tabular-nums text-muted-foreground">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <h3 className="mt-4 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
-                      {service.name}
-                    </h3>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                      {service.shortDescription}
-                    </p>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-border/40">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-foreground/80 transition-colors group-hover:text-teal">
-                      LEARN MORE
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            );
-          })}
+        <div className="mt-12 px-1">
+          <ServiceGrid items={featuredServices.slice(0, 3)} />
         </div>
+        <details className="service-preview-disclosure mt-8">
+          <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-3 rounded-full border border-primary-dark px-5 py-3 text-sm font-semibold text-primary-dark transition-colors hover:bg-primary-dark hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-dark [&::-webkit-details-marker]:hidden">
+            <span className="service-preview-show">View all</span>
+            <span className="service-preview-hide">Show less</span>
+            <ChevronDown aria-hidden="true" className="service-preview-chevron h-4 w-4 motion-safe:transition-transform" />
+          </summary>
+          <div className="px-1 pb-1 pt-8">
+            <ServiceGrid items={featuredServices.slice(3)} />
+          </div>
+        </details>
       </div>
     </section>
   );

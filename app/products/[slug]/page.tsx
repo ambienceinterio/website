@@ -31,7 +31,7 @@ export async function generateMetadata({
   if (!product) return {};
   const preview = productImages[product.slug]?.hero;
   return pageSeo(`/products/${product.slug}`, product.seoTitle.split(' | ')[0], product.seoDescription,
-    preview ? { url: preview, alt: `Illustrative application of ${product.name}` } : undefined);
+    preview ? { url: preview, alt: productImages[product.slug]?.completed?.[0].alt ?? product.name } : undefined);
 }
 
 export default async function ProductDetailPage({
@@ -44,7 +44,7 @@ export default async function ProductDetailPage({
 
   const images = productImages[product.slug];
   const heroImage = images?.hero ?? '';
-  const galleryItems =
+  const galleryItems = images?.completed ??
     images?.gallery.map((src, i) => ({
       src,
       alt: `${product.name} — Image ${i + 1}`,
@@ -58,13 +58,13 @@ export default async function ProductDetailPage({
         <div className="container-wide"><Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }, { name: product.name, path: `/products/${product.slug}` }]} /></div>
       </div>
       {/* Hero */}
-      <section className="bg-white py-12 sm:py-16">
+      <section className="bg-brand-wash py-12 sm:py-16">
         <div className="container-wide grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-7">
-            <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:aspect-[16/10]">
               <DynamicImage
                 src={heroImage}
-                alt={product.name}
+                alt={images?.completed?.[0].alt ?? product.name}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 60vw"
@@ -74,7 +74,7 @@ export default async function ProductDetailPage({
           </Reveal>
           <div className="lg:col-span-5 lg:pl-4">
             <Reveal>
-              <p className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
+              <p className="eyebrow">
                 {product.category}
               </p>
               <h1 className="heading-lg mt-3">{product.name}</h1>
@@ -82,7 +82,7 @@ export default async function ProductDetailPage({
                 {product.shortDescription}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button asChild className="bg-teal text-white hover:bg-primary-dark">
+                <Button asChild className="bg-primary text-white hover:bg-primary-dark">
                   <Link href="/contact#enquiry">Get a Free Estimate</Link>
                 </Button>
                 {buildWhatsAppLink() && (<Button asChild variant="outline" className="border-foreground/20">
@@ -101,7 +101,7 @@ export default async function ProductDetailPage({
       </section>
 
       {/* Overview */}
-      <section className="border-t border-border bg-secondary/20 py-16 sm:py-24">
+      <section className="border-t border-border bg-brand-wash py-16 sm:py-24">
         <div className="container-wide grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-8">
             <Reveal>
@@ -114,7 +114,7 @@ export default async function ProductDetailPage({
           </div>
           <div className="lg:col-span-4">
             <Reveal delay={0.15}>
-              <div className="border border-border bg-white p-6">
+              <div className="site-card p-6">
                 <h3 className="text-sm font-semibold uppercase tracking-[0.1em]">
                   Capabilities Used
                 </h3>
@@ -145,7 +145,7 @@ export default async function ProductDetailPage({
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {product.applications.map((app, i) => (
               <Reveal key={app} delay={i * 0.08}>
-                <div className="border border-border bg-secondary/30 p-5">
+                <div className="site-card h-full p-5">
                   <span className="text-xs font-semibold tabular-nums text-muted-foreground/50">
                     {String(i + 1).padStart(2, '0')}
                   </span>
@@ -159,13 +159,13 @@ export default async function ProductDetailPage({
 
       {/* Gallery */}
       {galleryItems.length > 0 && (
-        <section className="border-t border-border bg-secondary/20 py-16 sm:py-24">
+        <section className="border-t border-border bg-brand-wash py-16 sm:py-24">
           <div className="container-wide">
             <Reveal>
-              <p className="eyebrow">Gallery</p>
-              <h2 className="heading-md mt-3">{product.name} in Production</h2>
+              <p className="eyebrow">{images?.completed ? 'Completed work' : 'Gallery'}</p>
+              <h2 className="heading-md mt-3">{product.name}{!images?.completed && ' in Production'}</h2>
               <p className="mt-4 text-sm text-muted-foreground">
-                Illustrative examples of component applications.
+                {images?.completed ? 'Select a photo to see the full view.' : 'Illustrative examples of component applications.'}
               </p>
             </Reveal>
             <Reveal delay={0.1}>
@@ -189,10 +189,10 @@ export default async function ProductDetailPage({
               {related.map((rel, i) => {
                 const relImages = productImages[rel.slug];
                 return (
-                  <Reveal key={rel.slug} delay={i * 0.08}>
+                  <Reveal key={rel.slug} delay={i * 0.08} className="h-full">
                     <Link
                       href={`/products/${rel.slug}`}
-                      className="group block overflow-hidden border border-border bg-white transition-all hover:border-foreground/30 hover:shadow-md"
+                      className="site-card group block h-full overflow-hidden transition-shadow hover:shadow-md"
                     >
                       <div className="relative aspect-[4/3] w-full overflow-hidden">
                         <DynamicImage
@@ -201,7 +201,7 @@ export default async function ProductDetailPage({
                           fill
                           sizes="(max-width: 768px) 100vw, 25vw"
                           className="h-full w-full"
-                          imgClassName="transition-transform duration-700 group-hover:scale-105"
+                          imgClassName="motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
                         />
                       </div>
                       <div className="p-4">
@@ -244,3 +244,4 @@ export default async function ProductDetailPage({
     </>
   );
 }
+

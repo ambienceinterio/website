@@ -72,7 +72,7 @@ export function ContactFormClient() {
   };
 
   return (
-    <section id="enquiry" className="scroll-mt-24 border-b border-border bg-secondary/20 py-16 sm:py-24">
+    <section id="enquiry" className="scroll-mt-24 border-b border-border bg-brand-wash py-16 sm:py-24">
       <div className="container-wide max-w-3xl">
         <Reveal>
           <p className="eyebrow">Enquiry Form</p>
@@ -85,7 +85,7 @@ export function ContactFormClient() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="mt-8 space-y-5 border border-border bg-white p-6 sm:p-8">
+          <div className="site-card mt-8 space-y-5 p-5 sm:p-8">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="cf-name">

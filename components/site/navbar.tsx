@@ -18,7 +18,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import { Menu, ChevronDown } from 'lucide-react';
+import { ArrowRight, Menu, ChevronDown } from 'lucide-react';
 import { AmbienceLogo } from '@/components/site/ambience-logo';
 import { products } from '@/data/products';
 import { services } from '@/data/services';
@@ -30,6 +30,31 @@ const navLinks = [
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
+
+const productGroups = [
+  { category: 'Architectural', label: 'Architectural Elements' },
+  { category: 'Interior', label: 'Interior Fittings' },
+  { category: 'Components', label: 'Custom Fabrication' },
+].map(({ category, label }) => ({
+  label,
+  items: products.filter((product) => product.category === category),
+}));
+
+const serviceGroups = [
+  { label: 'Cutting & Routing', slugs: ['panel-sheet-cutting', 'non-metal-cnc-router-cutting', 'metal-fiber-laser-cutting'] },
+  { label: 'Finishing & Assembly', slugs: ['mica-lamination-pressing', 'edge-banding', 'mini-fixing'] },
+  { label: 'Planning & Site Support', slugs: ['site-visit', 'cutting-list-preparation', 'material-quality-assessment'] },
+].map(({ label, slugs }) => ({
+  label,
+  items: services.filter(({ slug }) => slugs.includes(slug)),
+}));
+
+const menuContent = {
+  products: { groups: productGroups, itemPrefix: '/products/' },
+  services: { groups: serviceGroups, itemPrefix: '/services/' },
+};
+
+type MenuType = keyof typeof menuContent;
 
 export function Navbar() {
   const pathname = usePathname();
@@ -105,11 +130,15 @@ export function Navbar() {
                 if (!event.currentTarget.contains(event.relatedTarget)) setOpenMega(null);
               }}
               onKeyDown={(event) => {
-                if (event.key === 'Escape') setOpenMega(null);
+                if (event.key === 'Escape' && openMega === link.label) {
+                  event.currentTarget.querySelector('a')?.focus();
+                  setOpenMega(null);
+                }
               }}
             >
               <Link
                 href={link.href}
+                aria-expanded={link.hasMega ? openMega === link.label : undefined}
                 className={cn(
                   'flex items-center gap-1 px-2.5 py-2 text-sm lg:px-4 font-medium transition-colors',
                   link.hasMega && 'cursor-default',
@@ -126,7 +155,7 @@ export function Navbar() {
 
               {/* Mega menu */}
               {link.hasMega && openMega === link.label && (
-                <MegaMenu type={link.label === 'Products' ? 'products' : 'services'} />
+                <GroupedMenu type={link.label === 'Products' ? 'products' : 'services'} onNavigate={() => setOpenMega(null)} />
               )}
             </div>
           ))}
@@ -177,42 +206,42 @@ export function Navbar() {
   );
 }
 
-function MegaMenu({
-  type,
-}: {
-  type: 'products' | 'services';
-}) {
-  const items =
-    type === 'products'
-      ? products.map((p) => ({ slug: p.slug, name: p.name, href: `/products/${p.slug}` }))
-      : services.map((s) => ({ slug: s.slug, name: s.name, href: `/services#${s.slug}` }));
-
-  const basePath = type === 'products' ? '/products' : '/services';
+function GroupedMenu({ type, onNavigate }: { type: MenuType; onNavigate: () => void }) {
+  const { groups, itemPrefix } = menuContent[type];
 
   return (
-    <div className="absolute left-1/2 top-full z-50 w-[600px] -translate-x-1/2 pt-3">
-      <div className="border border-border bg-white shadow-xl">
-        <div className="grid grid-cols-2 gap-px bg-border/60">
-          {items.map((item) => (
-            <Link
-              key={item.slug}
-              href={item.href}
-              className="group flex items-center justify-between bg-white px-5 py-3.5 text-sm transition-colors hover:bg-secondary"
-            >
-              <span className="font-medium text-foreground/85 group-hover:text-foreground">
-                {item.name}
-              </span>
-              <ChevronDown className="h-3.5 w-3.5 -rotate-90 opacity-0 transition-opacity group-hover:opacity-40" />
-            </Link>
+    <div className="absolute left-1/2 top-full z-50 w-[min(46rem,calc(100vw_-_2rem))] -translate-x-1/2 pt-3">
+      <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-border bg-white p-5 shadow-xl shadow-foreground/15">
+        <div className="grid grid-cols-3 gap-4">
+          {groups.map(({ label, items }, index) => (
+            <div key={label} className="flex min-w-0 flex-col rounded-xl bg-secondary/60 p-2.5">
+              <p className="px-2 pb-2 pt-1 text-xs font-semibold text-primary-dark">{label}</p>
+              <ul className="space-y-0.5">
+                {items.map(({ slug, name }) => (
+                  <li key={slug}>
+                    <Link
+                      href={itemPrefix + slug}
+                      onClick={onNavigate}
+                      className="group flex min-h-9 items-center justify-between gap-1 rounded-md px-2 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-white hover:text-primary-dark focus-visible:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-dark"
+                    >
+                      {name}
+                      <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-primary-dark opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {index === groups.length - 1 && (
+                <Link
+                  href={`/${type}`}
+                  onClick={onNavigate}
+                  className="mt-auto inline-flex min-h-10 items-center justify-between gap-2 rounded-md px-2 py-2 text-sm font-semibold text-primary-dark underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-dark"
+                >
+                  View all {type}
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                </Link>
+              )}
+            </div>
           ))}
-        </div>
-        <div className="border-t border-border bg-secondary/50 px-5 py-3">
-          <Link
-            href={basePath}
-            className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground transition-colors hover:text-foreground"
-          >
-            View all {type} →
-          </Link>
         </div>
       </div>
     </div>
@@ -246,61 +275,38 @@ function MobileNav() {
           </SheetClose>
 
           <Accordion type="multiple" className="border-b-0">
-            <AccordionItem value="products" className="border-b border-border">
-              <AccordionTrigger className="py-3 text-base font-medium">
-                Products
-              </AccordionTrigger>
-              <AccordionContent>
-                <div className="space-y-0.5 pb-2">
-                  <SheetClose asChild>
-                    <Link
-                      href="/products"
-                      className="block py-2 text-sm font-medium text-muted-foreground"
-                    >
-                      All Products
-                    </Link>
-                  </SheetClose>
-                  {products.map((p) => (
-                    <SheetClose key={p.slug} asChild>
-                      <Link
-                        href={`/products/${p.slug}`}
-                        className="block py-2 text-sm text-muted-foreground"
-                      >
-                        {p.name}
+            {(['products', 'services'] as const).map((type) => (
+              <AccordionItem value={type} key={type} className="border-b border-border">
+                <AccordionTrigger className="py-3 text-base font-medium">
+                  {type === 'products' ? 'Products' : 'Services'}
+                </AccordionTrigger>
+                <AccordionContent>
+                  <div className="space-y-3 pb-2">
+                    {menuContent[type].groups.map(({ label, items }) => (
+                      <div key={label} className="rounded-xl bg-secondary/60 px-3 py-2">
+                        <p className="py-1 text-xs font-semibold text-primary-dark">{label}</p>
+                        <ul>
+                          {items.map(({ slug, name }) => (
+                            <li key={slug}>
+                              <SheetClose asChild>
+                                <Link href={menuContent[type].itemPrefix + slug} className="flex min-h-10 items-center rounded-md py-2 text-sm text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-dark">
+                                  {name}
+                                </Link>
+                              </SheetClose>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                    <SheetClose asChild>
+                      <Link href={`/${type}`} className="flex min-h-10 items-center justify-between gap-2 rounded-md px-3 py-2 text-sm font-semibold text-primary-dark underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-dark">
+                        View all {type} <ArrowRight aria-hidden="true" className="h-4 w-4" />
                       </Link>
                     </SheetClose>
-                  ))}
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="services" className="border-b border-border">
-              <AccordionTrigger className="py-3 text-base font-medium">
-                Services
-              </AccordionTrigger>
-              <AccordionContent>
-                <div className="space-y-0.5 pb-2">
-                  <SheetClose asChild>
-                    <Link
-                      href="/services"
-                      className="block py-2 text-sm font-medium text-muted-foreground"
-                    >
-                      All Services
-                    </Link>
-                  </SheetClose>
-                  {services.map((s) => (
-                    <SheetClose key={s.slug} asChild>
-                      <Link
-                        href={`/services#${s.slug}`}
-                        className="block py-2 text-sm text-muted-foreground"
-                      >
-                        {s.name}
-                      </Link>
-                    </SheetClose>
-                  ))}
-                </div>
-              </AccordionContent>
-            </AccordionItem>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
           </Accordion>
 
           <SheetClose asChild>

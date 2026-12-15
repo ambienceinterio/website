@@ -10,13 +10,7 @@ import { blogImages, siteImages } from '@/config/images';
 import { DynamicImage } from '@/components/site/dynamic-image';
 import { Reveal } from '@/components/site/reveal';
 import { CTASection } from '@/components/site/cta-section';
-import { faqs } from '@/data/faqs';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
+
 
 export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
@@ -35,12 +29,11 @@ export async function generateMetadata({
   });
   return {
     ...metadata,
+    ...((post.excludeFromSearch || post.isPlaceholder) && { robots: { index: false, follow: true } }),
     openGraph: { ...metadata.openGraph, type: 'article', publishedTime: post.date, authors: [post.author] },
   };
 }
 
-// Pick a few FAQs relevant to the blog category
-const blogFAQs = faqs.slice(0, 4);
 
 export default async function BlogPostPage({
   params,
@@ -59,10 +52,10 @@ export default async function BlogPostPage({
         <div className="container-wide"><Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Insights', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }]} /></div>
       </div>
       {/* Article header */}
-      <section className="border-b border-border bg-white py-12 sm:py-16">
+      <section className="site-page-intro">
         <div className="container-wide max-w-3xl">
           <Reveal>
-            <div className="flex items-center gap-3 text-xs text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
               <span className="flex items-center gap-1">
                 <Tag className="h-3 w-3" />
                 {post.category}
@@ -76,6 +69,7 @@ export default async function BlogPostPage({
                 {post.author}
               </span>
             </div>
+            {post.archived && <p className="mt-4 text-sm">From our 2025 archive. All services now operate from one factory in Killipalam near Chalai Market, Trivandrum. <Link href="/contact" className="underline">Confirm current specifications and turnaround times</Link> before ordering.</p>}
             {post.isPlaceholder && (
               <p className="mt-3 inline-block bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">
                 Development / Demo Content — not a published article
@@ -90,9 +84,9 @@ export default async function BlogPostPage({
       </section>
 
       {/* Featured image */}
-      <section className="border-b border-border bg-white">
+      <section className="border-b border-border bg-white py-6 sm:py-10">
         <div className="container-wide max-w-4xl">
-          <div className="relative aspect-[16/9] w-full overflow-hidden">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl">
             <DynamicImage
               src={image}
               alt={post.title}
@@ -120,34 +114,6 @@ export default async function BlogPostPage({
         </div>
       </section>
 
-      {/* FAQ section */}
-      <section className="border-b border-border bg-secondary/20 py-16">
-        <div className="container-wide max-w-3xl">
-          <Reveal>
-            <p className="eyebrow">Related FAQ</p>
-            <h2 className="heading-md mt-3">Quick Answers</h2>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <Accordion type="single" collapsible className="mt-8 space-y-3">
-              {blogFAQs.map((faq) => (
-                <AccordionItem
-                  key={faq.id}
-                  value={`faq-${faq.id}`}
-                  className="border border-border bg-white"
-                >
-                  <AccordionTrigger className="px-6 py-4 text-left text-sm font-medium hover:no-underline">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="px-6 pb-4 text-sm leading-relaxed text-muted-foreground">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </Reveal>
-        </div>
-      </section>
-
       {/* Related articles */}
       {related.length > 0 && (
         <section className="border-b border-border bg-white py-16 sm:py-24">
@@ -160,10 +126,10 @@ export default async function BlogPostPage({
               {related.map((rel, i) => {
                 const relImage = blogImages[rel.slug] ?? siteImages.factoryInterior;
                 return (
-                  <Reveal key={rel.slug} delay={i * 0.08}>
+                  <Reveal key={rel.slug} delay={i * 0.08} className="h-full">
                     <Link
                       href={`/blog/${rel.slug}`}
-                      className="group block overflow-hidden border border-border bg-white transition-all hover:border-foreground/30 hover:shadow-md"
+                      className="site-card group block h-full overflow-hidden transition-shadow hover:shadow-md"
                     >
                       <div className="relative aspect-[4/3] w-full overflow-hidden">
                         <DynamicImage
@@ -172,7 +138,7 @@ export default async function BlogPostPage({
                           fill
                           sizes="(max-width: 768px) 100vw, 33vw"
                           className="h-full w-full"
-                          imgClassName="transition-transform duration-700 group-hover:scale-105"
+                          imgClassName="motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
                         />
                       </div>
                       <div className="p-5">

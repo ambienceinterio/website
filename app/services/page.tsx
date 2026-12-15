@@ -1,142 +1,113 @@
-import { pageSeo } from '@/config/seo';
-import Link from 'next/link';
-import { seoServices, servicePath } from '@/config/seo';
-import { LinkedService } from '@/components/site/linked-service';
 import type { Metadata } from 'next';
-import { services } from '@/data/services';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowUpRight, ClipboardList, Ruler, Layers3 } from 'lucide-react';
+import { pageSeo, servicePath } from '@/config/seo';
+import { getServiceBySlug } from '@/data/services';
 import { serviceImages } from '@/config/images';
-import { DynamicImage } from '@/components/site/dynamic-image';
-import { Reveal } from '@/components/site/reveal';
 import { SiteVisitSection } from '@/components/site/sections/site-visit';
 import { CTASection } from '@/components/site/cta-section';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
-import { Check } from 'lucide-react';
 
 export const metadata: Metadata = pageSeo('/services', 'CNC and Panel Manufacturing Services in Trivandrum', 'Non-metal CNC router cutting, metal fiber laser cutting, panel sheet cutting, edge banding, mica pressing, mini fixing, site visits, cutting list preparation and material quality assessment at Ambience Interior Factory.');
+
+const workshop = [
+  { slug: 'non-metal-cnc-router-cutting', text: 'Cut intricate screens, lettering and furniture profiles from MDF, plywood or acrylic.' },
+  { slug: 'metal-fiber-laser-cutting', text: 'Turn metal sheets into decorative gates, facades and railing panels.' },
+  { slug: 'panel-sheet-cutting', text: 'Cut boards to the dimensions on your cutting list.' },
+  { slug: 'mica-lamination-pressing', text: 'Bond laminate to panels and shutters for a smooth, even finish.' },
+  { slug: 'edge-banding', text: 'Seal exposed board edges with matching or contrasting tape.' },
+  { slug: 'mini-fixing', text: 'Prepare joints for accurate cabinet and furniture assembly.' },
+];
+
+const planning = [
+  { slug: 'site-visit', icon: Ruler, text: 'Check dimensions and clearances on site.' },
+  { slug: 'cutting-list-preparation', icon: ClipboardList, text: 'Break drawings down into parts, sizes and quantities.' },
+  { slug: 'material-quality-assessment', icon: Layers3, text: 'Check boards and finishes against your project requirements.' },
+];
 
 export default function ServicesPage() {
   return (
     <>
-      <LinkedService />
-      {/* Header */}
-      <section className="border-b border-border bg-white py-16 sm:py-24">
+      <section className="bg-brand-wash pb-12 pt-12 sm:py-16 lg:py-20">
         <div className="container-wide">
-          <Reveal>
-            <p className="eyebrow">Services</p>
-            <h1 className="heading-lg mt-3">Manufacturing Capabilities</h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Our factory provides a full range of interior manufacturing and
-              production services — from CNC and laser cutting to lamination,
-              edge banding and technical support.
+          <header className="mb-8 flex flex-col gap-4 lg:mb-10 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="eyebrow flex items-center gap-3 before:h-px before:w-9 before:bg-primary">Factory services</p>
+              <h1 className="heading-lg mt-3">Interior Factory Services in Trivandrum</h1>
+            </div>
+            <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Our team in Killipalam near Chalai Market cuts, laminates and finishes panels for homeowners, carpenters and interior contractors.
             </p>
-          </Reveal>
+          </header>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-12 lg:gap-6">
+            {workshop.map(({ slug, text }, index) => {
+              const service = getServiceBySlug(slug)!;
+              const featured = index < 2;
+              const width = index === 0 ? 'lg:col-span-7' : index === 1 ? 'lg:col-span-5' : 'lg:col-span-3';
+              return (
+                <Link key={slug} id={slug} href={servicePath(slug)}
+                  className={`group relative isolate flex min-w-0 scroll-mt-28 flex-col overflow-hidden rounded-2xl shadow-sm transition-shadow hover:shadow-lg target:ring-4 target:ring-primary ${width} ${featured ? 'min-h-[21rem] justify-end bg-charcoal text-white lg:min-h-[26rem]' : 'bg-white text-charcoal'}`}>
+                  <div className={featured ? 'absolute inset-0 -z-10' : 'relative aspect-[16/10] overflow-hidden'}>
+                    <Image src={serviceImages[slug]} alt="" fill priority={featured}
+                      sizes={featured ? '(min-width: 640px) 55vw, 100vw' : '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw'}
+                      className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105" />
+                    {featured && <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent" />}
+                  </div>
+                  <span aria-hidden="true" className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white text-primary-dark shadow-sm transition-colors group-hover:bg-primary group-hover:text-white">
+                    <ArrowUpRight size={21} />
+                  </span>
+                  <div className={featured ? 'p-6 lg:p-8' : 'p-5 xl:p-6'}>
+                    <h2 className={`text-balance font-semibold tracking-tight ${featured ? 'max-w-[19ch] text-3xl leading-tight xl:text-4xl' : 'text-xl leading-snug'}`}>{service.name}</h2>
+                    <p className={featured ? 'mt-3 max-w-md text-base leading-relaxed text-white/90' : 'mt-2 text-sm leading-relaxed text-muted-foreground'}>{text}</p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Expandable services */}
-      <section className="bg-secondary/20 py-16 sm:py-24">
+      <section className="bg-charcoal py-12 text-white sm:py-16">
         <div className="container-wide">
-          <Reveal>
-            <p className="eyebrow">Service Catalogue</p>
-            <h2 className="heading-md mt-3">What We Do</h2>
-          </Reveal>
-
-          <div className="mt-10">
-            <Accordion type="single" collapsible className="space-y-4">
-              {services.map((service, i) => {
-                const image = serviceImages[service.slug] ?? '';
-                return (
-                  <AccordionItem
-                    id={service.slug}
-                    data-service
-                    key={service.slug}
-                    value={service.slug}
-                    className="scroll-mt-24 border border-border bg-white"
-                  >
-                    <AccordionTrigger className="px-6 py-5 hover:no-underline">
-                      <div className="flex items-center gap-4">
-                        <span className="text-xs font-semibold tabular-nums text-muted-foreground/50">
-                          {String(i + 1).padStart(2, '0')}
-                        </span>
-                        <span className="text-left text-base font-semibold tracking-tight sm:text-lg">
-                          {service.name}
-                        </span>
-                      </div>
-                    </AccordionTrigger>
-                    <p className="px-6 pb-3 text-sm leading-relaxed text-muted-foreground">{service.shortDescription}</p>
-                    {seoServices.some(({ slug }) => slug === service.slug) && (
-                      <Link href={servicePath(service.slug)} className="inline-block px-6 pb-4 text-sm font-medium text-primary-dark underline underline-offset-4">
-                        Read about {service.name}
-                      </Link>
-                    )}
-                    <AccordionContent className="px-6 pb-6">
-                      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-                        <div className="lg:col-span-5">
-                          <div className="relative aspect-[4/3] w-full overflow-hidden">
-                            <DynamicImage
-                              src={image}
-                              alt={service.name}
-                              fill
-                              sizes="(max-width: 1024px) 100vw, 40vw"
-                              className="h-full w-full"
-                            />
-                          </div>
-                        </div>
-                        <div className="lg:col-span-7">
-                          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                            {service.description}
-                          </p>
-                          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
-                            <div>
-                              <h4 className="text-xs font-semibold uppercase tracking-[0.1em]">
-                                Applications
-                              </h4>
-                              <ul className="mt-3 space-y-2">
-                                {service.applications.map((app) => (
-                                  <li
-                                    key={app}
-                                    className="flex items-start gap-2 text-sm text-muted-foreground"
-                                  >
-                                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-foreground" />
-                                    {app}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                            <div>
-                              <h4 className="text-xs font-semibold uppercase tracking-[0.1em]">
-                                Benefits
-                              </h4>
-                              <ul className="mt-3 space-y-2">
-                                {service.benefits.map((benefit) => (
-                                  <li
-                                    key={benefit}
-                                    className="flex items-start gap-2 text-sm text-muted-foreground"
-                                  >
-                                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-foreground" />
-                                    {benefit}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </AccordionContent>
-                  </AccordionItem>
-                );
-              })}
-            </Accordion>
+          <h2 className="text-3xl font-semibold tracking-tight">Project planning</h2>
+          <div className="mt-7 grid gap-6 md:grid-cols-3 lg:gap-10">
+            {planning.map(({ slug, icon: Icon, text }) => (
+              <Link key={slug} id={slug} href={servicePath(slug)}
+                className="group flex scroll-mt-28 items-start gap-4 border-t border-white/25 pt-5 hover:border-gold target:border-gold">
+                <Icon aria-hidden="true" className="mt-1 shrink-0 text-gold" />
+                <div>
+                  <h3 className="text-lg font-semibold group-hover:text-gold">{getServiceBySlug(slug)!.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/80">{text}</p>
+                </div>
+                <ArrowUpRight aria-hidden="true" className="ml-auto mt-1 h-5 w-5 shrink-0" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Site visit / technical support timeline */}
+      <section className="border-b border-border bg-white py-16">
+        <div className="container-wide">
+          <p className="eyebrow">Planning your order</p>
+          <h2 className="heading-md mt-3">From drawings to installation</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {[
+              ['Design and assembly', 'Share DXF, CDR or PDF drawings for conversion, 3D previews and cutting lists. Ask about hot and cold pressing, CNC drilling, multi-boring, profile fixing and modular furniture assembly.'],
+              ['Panels and signage', 'We process MDF, plywood, PVC, WPC, Multiwood, acrylic and aluminium composite panels. For shop signs, ask about engraving, layered letters and LED backlighting.'],
+              ['Metalwork and finishing', 'Discuss GI, mild steel, stainless steel, brass, aluminium or Corten steel with us. We can scope frame fabrication, welding, powder coating, painting and site installation.'],
+            ].map(([title, detail]) => (
+              <div className="site-card p-6" key={title}>
+                <h3 className="text-lg font-semibold">{title}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{detail}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-7 max-w-3xl">Request individual factory operations or a turnkey interior package. We arrange pickup in Trivandrum and delivery across Kerala.</p>
+          <Link href="/faq" className="mt-4 inline-block font-medium text-primary-dark underline">Check sheet sizes, tolerances and delivery times</Link>
+        </div>
+      </section>
       <SiteVisitSection />
 
       <CTASection />

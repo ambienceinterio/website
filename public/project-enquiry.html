@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>Project enquiry</title>
+  </head>
+  <body>
+    <!-- Static definition for Netlify Forms. The popup posts to this path. -->
+    <form hidden data-enquiry-definition name="project-enquiry" method="POST"
+          data-netlify="true" netlify-honeypot="bot-field">
+      <input name="bot-field">
+      <input name="name" required>
+      <input name="phone" type="tel" required>
+      <input name="email" type="email">
+      <input name="project">
+      <textarea name="details"></textarea>
+    </form>
+    <a href="/">Return to Ambience Interior Factory</a>
+  </body>
+</html>

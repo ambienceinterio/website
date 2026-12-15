@@ -33,8 +33,7 @@ export const services: Service[] = [
       'Durable surface quality',
     ],
     seoTitle: 'Mica Lamination & Pressing Kerala | Ambience Interior Factory',
-    seoDescription:
-      'Professional mica lamination and pressing for interior components. Ambience Interior Factory, Thiruvananthapuram.',
+    seoDescription: 'Mica pressing and laminate bonding for cabinet shutters and panels. Send board sizes, laminate codes and quantities. Ambience, Killipalam, Trivandrum.',
   },
   {
     id: 2,
@@ -57,8 +56,7 @@ export const services: Service[] = [
       'Supports standard and custom sizes',
     ],
     seoTitle: 'Panel Sheet Cutting Trivandrum | Ambience Interior Factory',
-    seoDescription:
-      'Accurate panel sheet cutting to cutting list dimensions. Ambience Interior Factory, Thiruvananthapuram.',
+    seoDescription: 'Panel saw cutting for plywood, MDF and furniture boards. Send a cutting list with panel sizes and quantities. Ambience, Killipalam, Trivandrum.',
   },
   {
     id: 3,
@@ -81,8 +79,7 @@ export const services: Service[] = [
       'Premium visual finish',
     ],
     seoTitle: 'Edge Banding Kerala | Ambience Interior Factory',
-    seoDescription:
-      'Clean and durable edge banding for board and panel edges. Ambience Interior Factory, Thiruvananthapuram.',
+    seoDescription: 'Edge banding for kitchen shutters, wardrobe doors and shelves. Mark the edges and specify the tape finish. Ambience, Killipalam, Trivandrum.',
   },
   {
     id: 4,
@@ -105,8 +102,7 @@ export const services: Service[] = [
       'Long-term performance',
     ],
     seoTitle: 'Mini Fixing Services Trivandrum | Ambience Interior Factory',
-    seoDescription:
-      'Precision mini fixing and component preparation for interior assemblies. Ambience Interior Factory, Kerala.',
+    seoDescription: 'Mini fixing for furniture assemblies. Share the panel layout and connector details for a quote. Ambience, Killipalam, Trivandrum.',
   },
   {
     id: 5,
@@ -130,8 +126,7 @@ export const services: Service[] = [
       'Suitable for custom and batch work',
     ],
     seoTitle: 'Non-Metal CNC Router Cutting in Trivandrum | Ambience Interior Factory',
-    seoDescription:
-      'Precision CNC router cutting for MDF, plywood and acrylic in Thiruvananthapuram. Ambience Interior Factory, Kerala.',
+    seoDescription: 'CNC router cutting for MDF, plywood and acrylic screens. Send your pattern, sheet thickness and dimensions. Ambience, Killipalam, Trivandrum.',
   },
   {
     id: 6,
@@ -155,8 +150,7 @@ export const services: Service[] = [
       'Consistent production quality',
     ],
     seoTitle: 'Metal Fiber Laser Cutting Kerala | Ambience Interior Factory',
-    seoDescription:
-      'Precision metal fiber laser cutting for custom fabrication in Thiruvananthapuram. Ambience Interior Factory, Kerala.',
+    seoDescription: 'Metal fibre laser cutting for gates, facades and partitions. Share the metal grade, thickness and drawing. Ambience, Killipalam, Trivandrum.',
   },
   {
     id: 7,
@@ -180,8 +174,7 @@ export const services: Service[] = [
       'Better material selection',
     ],
     seoTitle: 'Site Visit for Interior Production | Ambience Interior Factory',
-    seoDescription:
-      'Site visit and assessment for interior manufacturing projects in Thiruvananthapuram. Ambience Interior Factory, Kerala.',
+    seoDescription: 'Arrange a site visit for your interior project. Share the site location, floor plan and rooms to be measured. Ambience, Killipalam, Trivandrum.',
   },
   {
     id: 8,
@@ -205,8 +198,7 @@ export const services: Service[] = [
       'Efficient factory execution',
     ],
     seoTitle: 'Cutting List Preparation Trivandrum | Ambience Interior Factory',
-    seoDescription:
-      'Structured cutting list preparation for efficient interior production. Ambience Interior Factory, Kerala.',
+    seoDescription: 'Get a cutting list for kitchen cabinets or wardrobes. Share the drawings, board thickness and finish. Ambience, Killipalam, Trivandrum.',
   },
   {
     id: 9,
@@ -230,8 +222,7 @@ export const services: Service[] = [
       'Better project outcomes',
     ],
     seoTitle: 'Material Quality Assessment Kerala | Ambience Interior Factory',
-    seoDescription:
-      'Material quality assessment support for interior production. Ambience Interior Factory, Thiruvananthapuram.',
+    seoDescription: 'Review board and finish options for your interior project before cutting and lamination. Ambience, Killipalam, Trivandrum.',
   },
 ];
 

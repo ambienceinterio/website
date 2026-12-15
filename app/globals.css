@@ -2,9 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+.review-panel {
+  animation-duration: 650ms;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+@keyframes review-enter-right { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes review-exit-right { from { transform: translateX(0); } to { transform: translateX(100%); } }
+
 @layer base {
   :root {
     /* Ambience Interior Factory — Official Brand Palette */
+    --brand-blue: #0b7180;
+    --brand-ink: #153e50;
+    --brand-wash: #eef6f7;
     --background: 0 0% 100%;            /* #FFFFFF */
     --foreground: 0 0% 6.7%;            /* #111111 */
     --card: 0 0% 100%;
@@ -12,10 +24,10 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 6.7%;
 
-    /* Primary = brand teal #2C9C9D */
-    --primary: 181 57% 39%;
+    /* Logo teal and navy */
+    --primary: 188 84.2% 27.3%;
     --primary-foreground: 0 0% 100%;    /* white on teal */
-    --primary-dark: 175 63% 26%;        /* #176F70 */
+    --primary-dark: 198.3 58.4% 19.8%;
 
     /* Secondary = light background #F6F7F7 */
     --secondary: 180 5% 96.5%;
@@ -26,15 +38,15 @@
     --muted-foreground: 180 4.8% 38.8%;
 
     /* Accent = teal tint for subtle highlights */
-    --accent: 181 57% 94%;
-    --accent-foreground: 175 63% 26%;
+    --accent: 187 36% 95%;
+    --accent-foreground: var(--primary-dark);
 
     /* Gold accent #F4C542 */
     --gold: 45 87% 61%;
     --gold-foreground: 0 0% 6.7%;
 
-    /* Charcoal for dark sections #1A1A1A */
-    --charcoal: 0 0% 10.2%;
+    /* Navy for dark sections */
+    --charcoal: 198 58% 20%;
     --charcoal-foreground: 0 0% 98%;
 
     --destructive: 0 84.2% 60.2%;
@@ -43,8 +55,8 @@
     /* Border = #E5E8E8 */
     --border: 180 7.5% 90%;
     --input: 180 7.5% 90%;
-    --ring: 181 57% 39%;               /* teal focus ring */
-    --radius: 0.25rem;
+    --ring: var(--primary);               /* teal focus ring */
+    --radius: 0.625rem;
   }
 }
 
@@ -64,7 +76,26 @@
   }
 }
 
+@layer components {
+  .site-page-intro {
+    @apply border-b border-border py-16 sm:py-24;
+    background-color: var(--brand-wash);
+  }
+
+  .site-card {
+    @apply rounded-2xl border border-border bg-white shadow-sm;
+  }
+
+  .site-action {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark;
+    min-height: 2.75rem;
+  }
+}
+
 @layer utilities {
+  .bg-brand-wash { background-color: var(--brand-wash); }
+  .text-brand-ink { color: var(--brand-ink); }
+  .text-brand-blue { color: var(--brand-blue); }
   .container-px {
     @apply px-5 sm:px-8 lg:px-12;
   }
@@ -164,22 +195,46 @@
   }
 }
 
-/* Use the logo's blue-teal on the homepage sections below the hero. */
-.home-content {
-  --home-blue: #0b7180;
-  --home-ink: #153e50;
-  --home-wash: #eef6f7;
-  --charcoal: 198 58% 20%;
+main :is(.heading-xl, .heading-lg, .heading-md, .heading-sm) {
+  color: var(--section-heading-color, var(--brand-ink));
 }
 
-.home-content > section:not(.bg-charcoal) :is(.heading-lg, .heading-md) {
-  color: var(--home-ink);
+main [data-tone="dark"] {
+  --section-heading-color: #fff;
 }
 
-.home-content > section:not(.bg-charcoal) .eyebrow {
-  color: var(--home-blue);
+main .eyebrow:not([class*="text-white"]) {
+  color: var(--brand-blue);
 }
 
 .home-content > section:nth-of-type(even):not(.bg-charcoal) {
-  background-color: var(--home-wash);
+  background-color: var(--brand-wash);
+}
+
+.service-preview-hide,
+.service-preview-disclosure[open] .service-preview-show {
+  display: none;
+}
+
+.service-preview-disclosure[open] .service-preview-hide {
+  display: inline;
+}
+
+.service-preview-disclosure[open] .service-preview-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .service-preview-disclosure::details-content {
+      interpolate-size: allow-keywords;
+      height: 0;
+      overflow: clip;
+      transition: height 300ms ease, content-visibility 300ms allow-discrete;
+    }
+
+    .service-preview-disclosure[open]::details-content {
+      height: auto;
+    }
+  }
 }

@@ -3,11 +3,11 @@ import { absoluteUrl, businessId, factoryPhoto, seoServices, servicePath } from 
 import { buildMailtoLink, siteConfig, telephoneHref } from '@/config/site';
 
 export function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\u003c') }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
 }
 
 export function FactoryStructuredData() {
-  const sameAs = [siteConfig.social.instagram, siteConfig.social.facebook]
+  const sameAs = ['https://share.google/4y3dP4heNRv07wNEE', siteConfig.social.instagram, siteConfig.social.facebook]
     .filter((profile) => /^https:\/\/[a-z0-9.-]+\/.+/i.test(profile));
   return (
     <JsonLd data={{
@@ -20,6 +20,7 @@ export function FactoryStructuredData() {
       logo: absoluteUrl('/images/ambience-logo.png'),
       description: siteConfig.description,
       ...(sameAs.length > 0 && { sameAs }),
+      areaServed: { '@type': 'City', name: 'Thiruvananthapuram', alternateName: 'Trivandrum' },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Interior manufacturing services',

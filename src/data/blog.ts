@@ -1,5 +1,8 @@
+import archive from './archive.json';
 export interface BlogPost {
   id: number;
+  archived?: boolean;
+  excludeFromSearch?: boolean;
   slug: string;
   title: string;
   excerpt: string;
@@ -154,6 +157,16 @@ export const blogPosts: BlogPost[] = [
       'At Ambience, we provide material quality assessment support to help clients make informed choices. By understanding the application, finish requirement and project constraints, we can recommend materials that will perform well in production and in use.',
     ],
   },
+  ...archive.map(({ slug, title, date, body }, index) => {
+    const excerpt = body.split(/(?<=\.) /)[0];
+    return {
+      id: 1000 + index, slug, title, date, excerpt, archived: true,
+      excludeFromSearch: /factories|enchakkal/i.test(title + ' ' + body) || archive.findIndex(p => p.title.trim().toLowerCase() === title.trim().toLowerCase()) !== index,
+      category: 'Archive', author: 'Ambience Interior Factory', imageQuery: '',
+      isPlaceholder: false, seoTitle: title, seoDescription: excerpt,
+      content: [body.slice(excerpt.length).trim() || body],
+    };
+  }),
 ];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {

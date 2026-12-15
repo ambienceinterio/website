@@ -4,26 +4,19 @@ import React, { createContext, useContext, useState, useCallback } from 'react';
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
   DialogTitle,
   DialogDescription,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { EnquiryActions } from '@/components/site/enquiry-actions';
-import { services } from '@/data/services';
+import { usePathname } from 'next/navigation';
+import { CheckCircle2, Mail, Phone, UserRound } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { siteConfig } from '@/config/site';
 
 interface EstimateModalContextValue {
   openModal: () => void;
-  closeModal: () => void;
 }
 
 const EstimateModalContext = createContext<EstimateModalContextValue | null>(null);
@@ -34,196 +27,154 @@ export function useEstimateModal() {
   return ctx;
 }
 
-interface FormState {
-  name: string;
-  company: string;
-  phone: string;
-  email: string;
-  service: string;
-  projectType: string;
-  message: string;
-}
 
-const initialForm: FormState = {
-  name: '',
-  company: '',
-  phone: '',
-  email: '',
-  service: '',
-  projectType: '',
-  message: '',
-};
-
-export function EstimateModalProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function EstimateModalProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState<FormState>(initialForm);
-  const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
+  const [draft, setDraft] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [error, setError] = useState('');
+  const opener = React.useRef<HTMLElement | null>(null);
+  const seen = React.useRef(false);
+  const path = usePathname();
 
-  const openModal = useCallback(() => setOpen(true), []);
-  const closeModal = useCallback(() => setOpen(false), []);
+  const openModal = useCallback(() => {
+    setStatus(previous => previous === 'sent' ? 'idle' : previous);
+    seen.current = true;
+    try { sessionStorage.setItem('ambience-estimate-seen', '1'); } catch {}
+    opener.current = document.activeElement as HTMLElement | null;
+    setOpen(true);
+  }, []);
 
-  const update = (field: keyof FormState, value: string) => {
-    setForm((prev) => ({ ...prev, [field]: value }));
-    setErrors((prev) => ({ ...prev, [field]: undefined }));
-  };
+  React.useEffect(() => {
+    if (path !== '/' || seen.current) return;
+    try { if (sessionStorage.getItem('ambience-estimate-seen')) return; } catch {}
+    function cleanup() {
+      window.clearTimeout(deadline);
+      document.removeEventListener('visibilitychange', tryOpen);
+    }
+    function tryOpen() {
+      if (seen.current) return cleanup();
+      if (document.hidden || document.activeElement !== document.body ||
+          document.querySelector('[role="dialog"]') || window.location.hash) return;
+      cleanup();
+      openModal();
+    }
+    const deadline = window.setTimeout(() => {
+      document.addEventListener('visibilitychange', tryOpen);
+      tryOpen();
+    }, 10_000);
+    return cleanup;
+  }, [path, openModal]);
 
-  const validate = (): boolean => {
-    const e: Partial<Record<keyof FormState, string>> = {};
-    if (!form.name.trim()) e.name = 'Name is required';
-    if (!form.phone.trim()) e.phone = 'Phone is required';
-    if (!form.service) e.service = 'Please select a service';
-    if (!form.message.trim()) e.message = 'Please describe your project';
-    setErrors(e);
-    return Object.keys(e).length === 0;
-  };
-
-  const buildMessage = (): string => {
-    return [
-      'New Estimate Request — Ambience Interior Factory',
-      '',
-      `Name: ${form.name}`,
-      form.company ? `Company: ${form.company}` : '',
-      `Phone: ${form.phone}`,
-      form.email ? `Email: ${form.email}` : '',
-      `Service: ${form.service}`,
-      form.projectType ? `Project Type: ${form.projectType}` : '',
-      '',
-      `Message: ${form.message}`,
-    ]
-      .filter(Boolean)
-      .join('\n');
-  };
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === 'sending') return;
+    const body = new URLSearchParams();
+    new FormData(event.currentTarget).forEach((value, key) => body.set(key, String(value).trim()));
+    setStatus('sending');
+    try {
+      const response = await fetch('/api/project-enquiry', {
+        method: 'POST',
+        body,
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-Enquiry': 'project' },
+      });
+      const result = await response.json();
+      if (result.error === 'unconfigured') {
+        // Preserve existing Netlify Forms deployments until email is configured.
+        const fallback = await fetch('/project-enquiry.html', { method: 'POST', body });
+        if (!fallback.ok || (await fallback.text()).includes('data-enquiry-definition')) {
+          setError('Online enquiries are unavailable. Please call ' + siteConfig.contact.phone + '.');
+          setStatus('error');
+          return;
+        }
+      } else if (!response.ok || result.accepted !== true) {
+        setError(result.error === 'invalid' ? 'Please check your contact details.' :
+          'We couldn’t send your enquiry. Please try again or call ' + siteConfig.contact.phone + '.');
+        setStatus('error');
+        return;
+      }
+      setDraft({});
+      setStatus('sent');
+    } catch {
+      setError('We couldn’t confirm submission. Please check your connection and try again.');
+      setStatus('error');
+    }
+  }
 
   return (
-    <EstimateModalContext.Provider value={{ openModal, closeModal }}>
+    <EstimateModalContext.Provider value={{ openModal }}>
       {children}
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[90vh] w-[95vw] max-w-2xl overflow-y-auto p-0">
-          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-white px-6 py-4">
-            <div>
-              <DialogTitle className="text-xl font-semibold tracking-tight">
-                Get a Free Estimate
+        <DialogContent
+          onOpenAutoFocus={event => {
+            event.preventDefault();
+            document.getElementById('estimate-heading')?.focus();
+          }}
+          onCloseAutoFocus={event => {
+            event.preventDefault();
+            opener.current?.focus({ preventScroll: true });
+          }}
+          className="block max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-[460px] overflow-hidden rounded-3xl border-0 bg-white p-0 shadow-2xl sm:rounded-3xl [&>button]:right-3 [&>button]:top-3 [&>button]:grid [&>button]:h-10 [&>button]:w-10 [&>button]:place-items-center [&>button]:rounded-full [&>button]:bg-white [&>button]:text-charcoal [&>button]:opacity-100"
+        >
+          <div className="max-h-[92dvh] overflow-y-auto overscroll-contain">
+            <div className="px-5 pb-1 pr-14 pt-6 sm:pl-8">
+              <DialogTitle className="text-2xl font-semibold tracking-tight text-charcoal">
+                <span tabIndex={-1} id="estimate-heading" className="outline-none">Tell us about your project</span>
               </DialogTitle>
-              <DialogDescription className="mt-1 text-sm text-muted-foreground">
-                Share your project details. Send via WhatsApp or email — no data is stored on this site.
-              </DialogDescription>
+              <DialogDescription className="sr-only">Share your contact details for a call from our team.</DialogDescription>
             </div>
-          </div>
-
-          <div className="space-y-5 px-6 py-6">
-            <div className="grid gap-4 sm:grid-cols-2">
+            {status === 'sent' ? (
+              <div role="status" className="space-y-3 px-6 py-7 sm:px-8">
+                <CheckCircle2 className="h-9 w-9 text-primary" aria-hidden="true" />
+                <p>Thank you. Your enquiry has been submitted.</p>
+                <Button className="w-full rounded-xl" onClick={() => setOpen(false)}>Done</Button>
+              </div>
+            ) : (
+            <form name="project-enquiry" method="post" action="/project-enquiry.html" onSubmit={submit}
+              onChange={event => {
+                const { name, value } = event.target as HTMLInputElement;
+                setDraft(prev => ({ ...prev, [name]: value }));
+              }}
+              className="px-5 pb-6 pt-4 sm:px-8">
+              <input type="hidden" name="form-name" value="project-enquiry" />
+              <input type="text" name="bot-field" hidden tabIndex={-1} autoComplete="off" />
+              <fieldset className="min-w-0 space-y-3" disabled={status === 'sending'}>
+              {[
+                { name: 'name', label: 'Full name', type: 'text', hint: 'Your full name', Icon: UserRound },
+                { name: 'phone', label: 'Phone number', type: 'tel', hint: '+91 98765 43210', Icon: Phone },
+                { name: 'email', label: 'Email', type: 'email', hint: 'you@example.com', Icon: Mail },
+              ].map(({ name, label, type, hint, Icon }) => (
+                <div key={label} className="space-y-1.5">
+                  <Label htmlFor={'est-' + name}>{label}{type === 'email' && <span className="ml-2 text-xs font-normal text-muted-foreground">Optional</span>}</Label>
+                  <div className="relative">
+                    <Icon aria-hidden="true" className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-primary" />
+                    <Input id={'est-' + name} name={name} defaultValue={draft[name]} required={type !== 'email'}
+                      autoComplete={type === 'text' ? 'name' : type} type={type} placeholder={hint} maxLength={120}
+                      pattern={type === 'tel' ? '\\+?(?:[0-9] *){7,15}' : type === 'text' ? '.*\\S.*' : undefined}
+                      title={type === 'tel' ? 'Use 7 to 15 digits, with optional spaces and country code' : undefined}
+                      className="h-11 rounded-xl bg-slate-50 pl-10 text-base sm:text-sm" />
+                  </div>
+                </div>
+              ))}
               <div className="space-y-1.5">
-                <Label htmlFor="est-name">
-                  Name <span className="text-destructive">*</span>
-                </Label>
-                <Input
-                  id="est-name"
-                  value={form.name}
-                  onChange={(e) => update('name', e.target.value)}
-                  placeholder="Your name"
-                  aria-invalid={!!errors.name}
-                />
-                {errors.name && (
-                  <p className="text-xs text-destructive">{errors.name}</p>
-                )}
+                <Label htmlFor="est-project">Project <span className="ml-2 text-xs font-normal text-muted-foreground">Optional</span></Label>
+                <Input id="est-project" name="project" maxLength={120} defaultValue={draft.project}
+                  className="h-11 rounded-xl bg-slate-50 text-base sm:text-sm" placeholder="e.g. Modular kitchen or CNC cutting" />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="est-company">Company</Label>
-                <Input
-                  id="est-company"
-                  value={form.company}
-                  onChange={(e) => update('company', e.target.value)}
-                  placeholder="Company / studio name"
-                />
+                <Label htmlFor="est-details">Project details <span className="ml-2 text-xs font-normal text-muted-foreground">Optional</span></Label>
+                <Textarea id="est-details" name="details" defaultValue={draft.details} maxLength={1500}
+                  placeholder="Dimensions, materials or timeline" rows={3} className="rounded-xl bg-slate-50 text-base sm:text-sm" />
               </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="est-phone">
-                  Phone <span className="text-destructive">*</span>
-                </Label>
-                <Input
-                  id="est-phone"
-                  value={form.phone}
-                  onChange={(e) => update('phone', e.target.value)}
-                  placeholder="Your phone number"
-                  aria-invalid={!!errors.phone}
-                />
-                {errors.phone && (
-                  <p className="text-xs text-destructive">{errors.phone}</p>
-                )}
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="est-email">Email</Label>
-                <Input
-                  id="est-email"
-                  type="email"
-                  value={form.email}
-                  onChange={(e) => update('email', e.target.value)}
-                  placeholder="Your email address"
-                />
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="est-service">
-                  Service <span className="text-destructive">*</span>
-                </Label>
-                <Select value={form.service} onValueChange={(v) => update('service', v)}>
-                  <SelectTrigger id="est-service" aria-invalid={!!errors.service}>
-                    <SelectValue placeholder="Select a service" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {services.map((s) => (
-                      <SelectItem key={s.slug} value={s.name}>
-                        {s.name}
-                      </SelectItem>
-                    ))}
-                    <SelectItem value="Other">Other / Multiple</SelectItem>
-                  </SelectContent>
-                </Select>
-                {errors.service && (
-                  <p className="text-xs text-destructive">{errors.service}</p>
-                )}
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="est-project-type">Project Type</Label>
-                <Select
-                  value={form.projectType}
-                  onValueChange={(v) => update('projectType', v)}
-                >
-                  <SelectTrigger id="est-project-type">
-                    <SelectValue placeholder="Select project type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Residential">Residential</SelectItem>
-                    <SelectItem value="Commercial">Commercial</SelectItem>
-                    <SelectItem value="Hospitality">Hospitality</SelectItem>
-                    <SelectItem value="Retail">Retail</SelectItem>
-                    <SelectItem value="Other">Other</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <Label htmlFor="est-message">
-                Message <span className="text-destructive">*</span>
-              </Label>
-              <Textarea
-                id="est-message"
-                value={form.message}
-                onChange={(e) => update('message', e.target.value)}
-                placeholder="Describe your project requirements, dimensions, materials, timeline..."
-                rows={4}
-                aria-invalid={!!errors.message}
-              />
-              {errors.message && (
-                <p className="text-xs text-destructive">{errors.message}</p>
+              {status === 'error' && (
+                <p role="alert" className="text-sm text-destructive">{error}</p>
               )}
-            </div>
-
-            <EnquiryActions getMessage={() => validate() ? buildMessage() : null} />
+              <Button type="submit" className="h-12 w-full rounded-xl text-base" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Submitting…' : 'Submit'}
+              </Button>
+              </fieldset>
+            </form>
+            )}
           </div>
         </DialogContent>
       </Dialog>

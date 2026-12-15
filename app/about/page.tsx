@@ -1,96 +1,65 @@
 import { pageSeo } from '@/config/seo';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { Reveal } from '@/components/site/reveal';
 import { DynamicImage } from '@/components/site/dynamic-image';
 import { CTASection } from '@/components/site/cta-section';
 import { LeadershipSection } from '@/components/site/leadership-section';
-import { serviceImages } from '@/config/images';
+import { serviceImages, siteImages } from '@/config/images';
 import { siteConfig } from '@/config/site';
-import { Factory, Target, Users, Leaf, Zap, Heart } from 'lucide-react';
+import { Award, Handshake, Sparkles, Sprout } from 'lucide-react';
 
 export const metadata: Metadata = pageSeo('/about', 'Interior Manufacturing Factory in Trivandrum', 'Ambience Interior Factory is an interior manufacturing and production facility in Killipalam, Thiruvananthapuram, serving designers, architects, contractors and project teams across Kerala.');
 
 const milestones = [
+  { title: '2021 · CNC routing and laser cutting', description: 'We started with a CNC router and laser cutter for custom panels and decorative work.' },
+  { title: '2022 · First factory', description: 'We opened our first interior manufacturing unit in Trivandrum.' },
+  { title: '2024 · Metal fabrication', description: 'A dedicated metal CNC laser unit expanded our work to gates, screens and handrails.' },
+  { title: '2025 · Killipalam factory', description: 'We opened a larger facility near Chalai Market.' },
   {
-    phase: 'Phase 01',
-    period: 'Founding & Inception',
-    title: 'Establishment of Manufacturing Base',
-    description:
-      'Ambience Interior Factory was founded in Killipalam, Thiruvananthapuram, establishing backend production capabilities dedicated to interior architectural components.',
-  },
-  {
-    phase: 'Phase 02',
-    period: 'Machinery Expansion',
-    title: 'CNC Router & Panel Processing',
-    description:
-      'Integrated high-precision non-metal CNC router machinery, allowing rapid 2D/3D cutting, profiling, and customized panel sizing for interior projects.',
-  },
-  {
-    phase: 'Phase 03',
-    period: 'Surface Finishing',
-    title: 'Mica Lamination & Edge Banding',
-    description:
-      'Expanded factory footprint to include hot/cold laminate pressing and automated high-durability edge banding for seamless joinery.',
-  },
-  {
-    phase: 'Phase 04',
-    period: 'Advanced Metal Fabrication',
-    title: 'Metal Fiber Laser Cutting',
-    description:
-      'Introduced industrial fiber laser cutting technology for custom architectural metal screens, gates, handrails, and bespoke metal interior accents.',
-  },
-  {
-    phase: 'Phase 05',
-    period: 'Workflow Optimization',
-    title: 'Structured Technical Support',
-    description:
-      'Established end-to-end technical support including site measurement verification, cutting list preparation, and material optimization workflows.',
-  },
-  {
-    phase: 'Current Phase',
-    period: 'Modern Facility',
-    title: 'Full-Service Interior Production Partner',
-    description:
-      'Operating as a dependable manufacturing partner for interior designers, architects, contractors, and project teams across Kerala.',
+    title: "A full-service production partner",
+    description: "Today, all our factory services operate from Killipalam, Thiruvananthapuram. We work with homeowners, designers and contractors.",
+    current: true,
   },
 ];
 
 const values = [
+  { icon: Sparkles, title: 'Creativity', description: 'We find practical ways to make custom details, finishes, and components.' },
+  { icon: Award, title: 'Quality', description: 'We check materials, dimensions, and finishes throughout production.' },
+  { icon: Handshake, title: 'Collaboration', description: 'We work with your team from the first drawings through production.' },
+  { icon: Sprout, title: 'Sustainability', description: 'We plan panel layouts and cutting lists to make better use of each sheet.' },
+];
+
+const workPractices = [
   {
-    icon: Factory,
     title: 'Precision',
-    description:
-      'Every component is manufactured with strict attention to dimensional accuracy and tolerance consistency.',
+    description: 'We work to the agreed dimensions and tolerances so components fit as planned.',
+    image: '/images/references/cnc-router-detail.webp',
   },
   {
-    icon: Target,
     title: 'Quality Control',
-    description:
-      'Rigorous multi-stage inspection from raw substrate assessment through cutting, pressing, and finishing.',
+    description: 'We inspect materials before cutting and check finished parts before dispatch.',
+    image: serviceImages['edge-banding'],
   },
   {
-    icon: Users,
     title: 'Professional Collaboration',
-    description:
-      'Working closely alongside architects, interior designers, and project managers to meet project specifications.',
+    description: 'We review drawings and requirements with architects, designers, and project managers.',
+    image: serviceImages['cutting-list-preparation'],
   },
   {
-    icon: Leaf,
     title: 'Material Efficiency',
-    description:
-      'Optimised cutting lists and panel nesting algorithms to minimize substrate waste and environmental impact.',
+    description: 'We plan cutting lists and panel layouts to get more usable parts from each sheet.',
+    image: serviceImages['material-quality-assessment'],
   },
   {
-    icon: Zap,
     title: 'Reliable Timelines',
-    description:
-      'Structured manufacturing workflows that ensure dependable turnaround times and consistent delivery schedules.',
+    description: 'We plan production around your schedule and keep you updated through delivery.',
+    image: siteImages.factoryInterior,
   },
   {
-    icon: Heart,
-    title: 'Client-Centric Support',
-    description:
-      'Transparent communication, material guidance, and dedicated on-site technical support before production begins.',
+    title: 'Client Support',
+    description: 'We help with site measurements and material choices before production starts.',
+    image: serviceImages['site-visit'],
   },
 ];
 
@@ -98,7 +67,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-border bg-white py-16 sm:py-24">
+      <section className="site-page-intro">
         <div className="container-wide">
           <Reveal>
             <p className="eyebrow">About Ambience</p>
@@ -126,7 +95,7 @@ export default function AboutPage() {
             { src: serviceImages['metal-fiber-laser-cutting'], alt: 'Fiber laser sheet metal cutting machine' },
           ].map((img, i) => (
             <Reveal key={i} delay={i * 0.1}>
-              <div className="relative aspect-[4/3] w-full overflow-hidden border border-border">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border">
                 <DynamicImage
                   src={img.src}
                   alt={img.alt}
@@ -140,86 +109,69 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Our Story — Refined Timeline */}
-      <section className="border-b border-border bg-secondary/20 py-16 sm:py-24">
-        <div className="container-wide max-w-4xl">
+      <section aria-labelledby="facility-story" className="border-b border-border bg-brand-wash py-16 sm:py-24">
+        <div className="container-wide grid gap-9 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
           <Reveal>
             <p className="eyebrow">Our Story</p>
-            <h2 className="heading-lg mt-3">Evolution of Our Production Facility</h2>
-            <p className="mt-4 text-base text-muted-foreground">
-              A structured trajectory of expanding manufacturing capabilities and precision machinery.
-            </p>
+            <h2 id="facility-story" className="heading-lg mt-3 max-w-[14ch] text-balance">How Our Factory Grew</h2>
+            <a href="https://www.youtube.com/watch?v=6SkApJJUkIc" className="mt-6 inline-block font-medium text-primary-dark underline">Watch our company video</a>
           </Reveal>
 
-          <div className="mt-14 relative">
-            {/* Continuous vertical timeline line */}
-            <div
-              className="absolute left-[15px] sm:left-[23px] top-3 bottom-3 w-[2px] bg-border"
-              aria-hidden="true"
-            />
-
-            <div className="space-y-10">
-              {milestones.map((milestone, i) => (
-                <Reveal key={milestone.title} delay={i * 0.06}>
-                  <div className="group relative flex items-start gap-6 sm:gap-8">
-                    {/* Node Dot */}
-                    <span className="relative z-10 mt-1 flex h-8 w-8 sm:h-12 sm:w-12 shrink-0 items-center justify-center border-2 border-border bg-white transition-all duration-300 group-hover:border-teal group-hover:bg-teal group-hover:text-white">
-                      <span className="text-[10px] sm:text-xs font-bold tabular-nums">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                    </span>
-
-                    {/* Milestone Details */}
-                    <div className="flex-1 border border-border bg-white p-6 sm:p-8 transition-all hover:border-foreground/30 hover:shadow-sm">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-semibold uppercase tracking-[0.15em] text-teal">
-                          {milestone.phase}
-                        </span>
-                        <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                          {milestone.period}
-                        </span>
-                      </div>
-                      <h3 className="mt-2 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
-                        {milestone.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                        {milestone.description}
-                      </p>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
+          <ol>
+            {milestones.map((milestone) => (
+              <li key={milestone.title} className="relative border-l border-border pb-7 pl-5 last:border-transparent last:pb-0 sm:pb-8 sm:pl-7">
+                <span
+                  aria-hidden="true"
+                  className={milestone.current
+                    ? 'absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-teal'
+                    : 'absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full border border-teal bg-white'}
+                />
+                {milestone.current && <p className="mb-1 text-sm font-semibold text-primary-dark">Today</p>}
+                <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">{milestone.title}</h3>
+                <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-muted-foreground sm:text-base">{milestone.description}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* Core Values */}
-      <section className="border-b border-border bg-white py-16 sm:py-24">
+      <section aria-labelledby="core-values" className="border-b border-border bg-brand-wash py-16 sm:py-24">
         <div className="container-wide">
-          <Reveal>
-            <p className="eyebrow">Core Values</p>
-            <h2 className="heading-lg mt-3">What We Stand For</h2>
-          </Reveal>
-          <div className="mt-12 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {values.map((value, i) => (
-              <Reveal key={value.title} delay={(i % 3) * 0.08} className="h-full">
-                <div className="flex h-full flex-col justify-between bg-white p-8 transition-colors hover:bg-secondary/40">
-                  <div>
-                    <span className="flex h-11 w-11 items-center justify-center bg-teal text-white">
-                      <value.icon className="h-5 w-5" />
-                    </span>
-                    <h3 className="mt-5 text-lg font-semibold tracking-tight">
-                      {value.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                      {value.description}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
+          <h2 id="core-values" className="heading-lg text-center">Our Core Values</h2>
+          <ul className="mx-auto mt-8 grid max-w-6xl gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            {values.map(({ title, description, icon: Icon }) => (
+              <li key={title} className="site-card flex flex-col items-center px-5 py-7 text-center sm:p-6 lg:py-8">
+                <Icon aria-hidden="true" className="h-8 w-8 text-primary-dark" strokeWidth={1.6} />
+                <h3 className="mt-4 text-lg font-semibold tracking-tight text-foreground">{title}</h3>
+                <p className="mt-2 max-w-[26ch] text-sm leading-relaxed text-muted-foreground">{description}</p>
+              </li>
             ))}
-          </div>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="work-practices-title" className="border-b border-border bg-white py-16 sm:py-24">
+        <div className="container-wide">
+          <h2 id="work-practices-title" className="heading-lg">How We Work</h2>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+            {workPractices.map(({ title, description, image }) => (
+              <li key={title} className="site-card overflow-hidden">
+                <div className="relative aspect-[2/1] bg-secondary">
+                  <Image
+                    src={image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="px-5 pb-6 pt-5 sm:px-6">
+                  <h3 className="text-lg font-semibold tracking-tight text-foreground">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

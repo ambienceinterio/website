@@ -32,26 +32,11 @@ export function DynamicImage({
     auto: '',
   }[aspect];
 
-  if (fill) {
-    return (
-      <div className={cn('relative overflow-hidden bg-secondary', className)}>
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes={sizes}
-          priority={priority}
-          className={cn('object-cover', imgClassName)}
-        />
-      </div>
-    );
-  }
-
   return (
     <div
       className={cn(
         'relative overflow-hidden bg-secondary',
-        aspectClass,
+        !fill && aspectClass,
         className
       )}
     >
@@ -61,7 +46,7 @@ export function DynamicImage({
         fill
         sizes={sizes}
         priority={priority}
-        className={cn('object-cover transition-transform duration-700', imgClassName)}
+        className={cn('object-cover', !fill && 'transition-transform duration-700', imgClassName)}
       />
     </div>
   );

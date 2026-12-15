@@ -17,8 +17,6 @@ export function HeroHeadline() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Keep the first client render identical to the server-rendered headline.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let timer: number | undefined;
@@ -47,7 +45,7 @@ export function HeroHeadline() {
 
   return (
     <div className={styles.heading}>
-      <h1>
+      <div>
         Precision Built{' '}
         {mounted && <span className="sr-only"> for Interiors.</span>}
         <span className={styles.phrases} aria-hidden={mounted || undefined}>
@@ -57,7 +55,7 @@ export function HeroHeadline() {
             </span>
           ))}
         </span>
-      </h1>
+      </div>
     </div>
   );
 }

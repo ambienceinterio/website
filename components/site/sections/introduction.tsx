@@ -35,11 +35,10 @@ export function IntroductionSection() {
             <Reveal>
               <p className="eyebrow">The Factory Behind the Finish</p>
               <h2 id="factory-introduction" className="mt-4 max-w-[17ch] text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl xl:text-5xl">
-                Precision starts on the factory floor.
+                Home interiors and factory job work
               </h2>
               <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Ambience Interior Factory manufactures components to your interior project’s specifications.
-                We handle CNC routing, panel processing, laser cutting, lamination and fabrication before the components reach your site.
+                Our Killipalam workshop in Thiruvananthapuram builds <Link className="underline" href="/home-interiors">custom home interiors</Link>, from modular kitchens to fitted wardrobes. Designers and contractors can order cut panels, edge banding and CNC work from their drawings.
               </p>
             </Reveal>
 

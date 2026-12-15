@@ -14,7 +14,7 @@ export default function BlogPage() {
   return (
     <>
       {/* Header */}
-      <section className="border-b border-border bg-white py-16 sm:py-24">
+      <section className="site-page-intro">
         <div className="container-wide">
           <Reveal>
             <p className="eyebrow">Blog</p>
@@ -33,7 +33,7 @@ export default function BlogPage() {
               {blogCategories.map((cat) => (
                 <span
                   key={cat}
-                  className="border border-border bg-secondary/50 px-3 py-1.5 text-xs font-medium text-foreground/80"
+                  className="rounded-full border border-border bg-white px-3 py-1.5 text-xs font-medium text-foreground/80"
                 >
                   {cat}
                 </span>
@@ -44,25 +44,25 @@ export default function BlogPage() {
       </section>
 
       {/* Blog grid */}
-      <section className="bg-secondary/20 py-16 sm:py-24">
+      <section className="bg-brand-wash py-16 sm:py-24">
         <div className="container-wide">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {blogPosts.map((post, i) => {
+            {blogPosts.filter(post => !post.archived).map((post, i) => {
               const image = blogImages[post.slug] ?? siteImages.factoryInterior;
               return (
-                <Reveal key={post.slug} delay={(i % 3) * 0.1}>
+                <Reveal key={post.slug} delay={(i % 3) * 0.1} className="h-full">
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="group flex h-full flex-col overflow-hidden border border-border bg-white transition-all hover:border-foreground/30 hover:shadow-lg"
+                    className="site-card group flex h-full flex-col overflow-hidden transition-shadow hover:shadow-md"
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden">
                       <DynamicImage
                         src={image}
                         alt={post.title}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         className="h-full w-full"
-                        imgClassName="transition-transform duration-700 group-hover:scale-105"
+                        imgClassName="motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
                       />
                       {post.isPlaceholder && (
                         <span className="absolute right-3 top-3 bg-white/90 px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-muted-foreground backdrop-blur-sm">
@@ -71,7 +71,7 @@ export default function BlogPage() {
                       )}
                     </div>
                     <div className="flex flex-1 flex-col p-6">
-                      <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
                         <span className="flex items-center gap-1">
                           <Tag className="h-3 w-3" />
                           {post.category}
@@ -106,6 +106,23 @@ export default function BlogPage() {
         </div>
       </section>
 
+      <section className="bg-brand-wash py-16">
+        <div className="container-wide max-w-4xl">
+          <h2 className="heading-md">Factory archive</h2>
+          <p className="mt-3">These articles describe earlier projects and operations. Our <Link href="/contact" className="underline">current factory</Link> is in Killipalam near Chalai Market.</p>
+          <p className="mb-6 mt-3 text-muted-foreground">Browse earlier articles by month. For current lead times and services, contact our team.</p>
+          {Array.from(new Set(blogPosts.filter(p => p.archived).map(p => p.date.slice(0, 7)))).map(month => (
+            <details key={month} className="border-b border-border py-4">
+              <summary className="cursor-pointer text-lg font-semibold">{new Date(month + '-01').toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</summary>
+              <ul className="mt-4 divide-y divide-border">
+                {blogPosts.filter(p => p.archived && p.date.startsWith(month)).map(p => (
+                  <li key={p.slug}><Link href={'/blog/' + p.slug} className="block py-3 hover:underline">{p.title} <span className="text-sm text-muted-foreground"> · {formatDate(p.date)}</span></Link></li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </section>
       <CTASection />
     </>
   );

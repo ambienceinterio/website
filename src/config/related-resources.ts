@@ -4,6 +4,16 @@ import { seoServices, servicePath } from '@/config/seo';
 
 const topics = [
   [
+    '/services/metal-fiber-laser-cutting',
+    '/products/facades', '/products/gates', '/products/handrails',
+    '/products/balconies', '/products/pergolas',
+    '/blog/metal-fiber-laser-cutting-applications',
+  ],
+  [
+    '/home-interiors', '/products/kitchen-interiors', '/products/dining-interiors',
+    '/products/living-interiors', '/products/bedroom-interiors', '/products/pooja-units',
+  ],
+  [
     '/services/non-metal-cnc-router-cutting',
     '/products/cnc-cuttings',
     '/products/partitions',
@@ -42,6 +52,7 @@ const topics = [
 ];
 
 const labels = new Map<string, string>([
+  ['/home-interiors', 'Home Interiors in Trivandrum'],
   ...seoServices.map((service): [string, string] => [servicePath(service.slug), service.name]),
   ...products.map((product): [string, string] => [`/products/${product.slug}`, product.name]),
   ...blogPosts.map((post): [string, string] => [`/blog/${post.slug}`, post.title]),

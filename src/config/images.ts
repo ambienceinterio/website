@@ -1,3 +1,5 @@
+import { photos, productPhotos } from '@/data/completed-work';
+
 const reference = (name: string) => `/images/references/${name}.webp`;
 
 export const siteImages = {
@@ -5,31 +7,29 @@ export const siteImages = {
 } as const;
 
 export const serviceImages: Record<string, string> = {
-  'mica-lamination-pressing': reference('laminate-press'),
-  'panel-sheet-cutting': reference('panel-saw'),
-  'edge-banding': reference('edge-banding'),
+  'mica-lamination-pressing': '/images/mica-lamination-cold-press.jpg',
+  'panel-sheet-cutting': '/images/panelsaw-sheet-cutting.jpg',
+  'edge-banding': '/images/edge-banding-machine.jpg',
   'mini-fixing': reference('cam-fastener'),
-  'non-metal-cnc-router-cutting': reference('cnc-routing'),
-  'metal-fiber-laser-cutting': reference('fiber-laser'),
+  'non-metal-cnc-router-cutting': '/images/cnc-router-factory-floor.jpg',
+  'metal-fiber-laser-cutting': '/images/metal-fiber-laser-sparks.jpg',
   'site-visit': reference('site-measurement'),
   'cutting-list-preparation': reference('cutting-list'),
   'material-quality-assessment': reference('material-samples'),
 };
 
-export const productImages: Record<string, { hero: string; gallery: string[] }> = {
-  facades: { hero: reference('facade'), gallery: [reference('facade-detail')] },
+export const productImages: Record<string, {
+  hero: string;
+  gallery: string[];
+  completed?: ReturnType<typeof photos>;
+}> = {
+  ...Object.fromEntries(Object.entries(productPhotos).map(([slug, ids]) => {
+    const completed = photos(ids);
+    return [slug, { hero: completed[0].src, gallery: [], completed }];
+  })),
   pergolas: { hero: reference('pergola'), gallery: [reference('pergola-detail')] },
-  'pooja-units': { hero: reference('pooja-unit'), gallery: [reference('pooja-room')] },
-  partitions: { hero: reference('partition'), gallery: [] },
   balconies: { hero: reference('balcony'), gallery: [reference('balcony-alt')] },
-  handrails: { hero: reference('handrail'), gallery: [reference('handrail-alt')] },
-  gates: { hero: reference('gate'), gallery: [] },
-  'dining-interiors': { hero: reference('dining'), gallery: [reference('dining-detail')] },
-  'living-interiors': { hero: reference('living-detail'), gallery: [reference('living-alt')] },
-  'bedroom-interiors': { hero: reference('bedroom'), gallery: [reference('bedroom-detail')] },
-  'kitchen-interiors': { hero: reference('kitchen'), gallery: [reference('kitchen-alt')] },
   'cnc-cuttings': { hero: serviceImages['non-metal-cnc-router-cutting'], gallery: [reference('cnc-router-detail')] },
-  'custom-components': { hero: reference('custom-components'), gallery: [] },
 };
 
 export const blogImages: Record<string, string> = {

@@ -6,9 +6,9 @@ import { blogPosts } from '@/data/blog';
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!indexable) return [];
   return [
-    '/', '/about', '/services', '/products', '/contact', '/faq', '/blog',
+    '/', '/about', '/home-interiors', '/services', '/products', '/contact', '/faq', '/refer-a-friend', '/blog',
     ...seoServices.map(({ slug }) => servicePath(slug)),
     ...products.map(({ slug }) => `/products/${slug}`),
-    ...blogPosts.map(({ slug }) => `/blog/${slug}`),
+    ...blogPosts.filter(post => !post.excludeFromSearch && !post.isPlaceholder).map(({ slug }) => `/blog/${slug}`),
   ].map((path) => ({ url: absoluteUrl(path) }));
 }

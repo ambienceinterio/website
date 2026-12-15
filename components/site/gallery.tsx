@@ -8,14 +8,16 @@ import { cn } from '@/lib/utils';
 
 interface GalleryItem {
   src: string;
+  thumbnail?: string;
   alt: string;
 }
 
 interface GalleryProps {
   items: GalleryItem[];
+  preview?: boolean;
 }
 
-export function Gallery({ items }: GalleryProps) {
+export function Gallery({ items, preview = false }: GalleryProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const dialog = useRef<HTMLDialogElement>(null);
@@ -53,9 +55,10 @@ export function Gallery({ items }: GalleryProps) {
 
   return (
     <>
-      {/* Masonry-style grid */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-        {items.map((item, i) => (
+      <div className={cn('grid gap-3 sm:gap-4', preview
+        ? 'grid-cols-2 lg:grid-cols-4'
+        : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3')}>
+        {items.slice(0, preview ? 5 : items.length).map((item, i) => (
           <button
             key={i}
             onClick={(event) => {
@@ -64,18 +67,17 @@ export function Gallery({ items }: GalleryProps) {
               dialog.current?.showModal();
             }}
             className={cn(
-              'group relative overflow-hidden bg-secondary',
-              i % 5 === 0 ? 'aspect-[4/5] lg:row-span-2' : 'aspect-[4/3]',
-              'col-span-1'
+              'group relative overflow-hidden rounded-xl bg-secondary',
+              preview && i === 0 ? 'col-span-2 aspect-video lg:row-span-2 lg:aspect-auto' : 'aspect-video'
             )}
-            aria-label={`Open image ${i + 1} in fullscreen`}
+            aria-label={`Enlarge photo of ${item.alt}`}
           >
             <Image
-              src={item.src}
+              src={preview && i === 0 ? item.src : item.thumbnail ?? item.src}
               alt={item.alt}
               fill
               sizes="(max-width: 768px) 50vw, 33vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
             />
             <div className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/30 group-hover:opacity-100">
               <ZoomIn className="h-6 w-6 text-white" />

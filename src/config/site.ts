@@ -7,39 +7,40 @@ export const siteConfig = {
   tagline: 'Precision Behind Every Interior.',
   secondaryTagline: 'The production partner behind better interiors.',
   description:
-    'Advanced manufacturing, CNC processing and production support for designers, architects, contractors and project teams in Thiruvananthapuram, Kerala.',
-  url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://ambienceinterior.com',
+    'Ambience Interior Factory provides home interiors, modular kitchens, CNC routing and metal laser cutting in Killipalam near Chalai Market, Thiruvananthapuram.',
+  url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://ambienceinterio.com',
 
   location: {
-    line1: 'Killipalam',
+    line1: 'Killipalam, near Chalai Market',
     city: 'Thiruvananthapuram',
     state: 'Kerala',
     country: 'India',
-    full: 'Killipalam, Thiruvananthapuram, Kerala, India',
-    streetAddress: process.env.NEXT_PUBLIC_FACTORY_STREET_ADDRESS?.trim() || '',
+    full: 'Killipalam, near Chalai Market, Thiruvananthapuram, Kerala, India',
+    streetAddress: process.env.NEXT_PUBLIC_FACTORY_STREET_ADDRESS?.trim() || 'Killipalam, near Chalai Market',
     mapsPin: process.env.NEXT_PUBLIC_FACTORY_MAPS_URL?.trim() || '',
     mapsUrl: process.env.NEXT_PUBLIC_FACTORY_MAPS_URL?.trim() ||
       'https://www.google.com/maps/search/?api=1&query=Ambience+Interior+Factory+Killipalam+Thiruvananthapuram',
   },
 
   contact: {
-    phone: process.env.NEXT_PUBLIC_FACTORY_PHONE?.trim() || '',
-    whatsappInternational: process.env.NEXT_PUBLIC_FACTORY_WHATSAPP?.trim() || '',
-    email: process.env.NEXT_PUBLIC_FACTORY_EMAIL?.trim() || '',
+    secondary: '919778484204',
+    phone: process.env.NEXT_PUBLIC_FACTORY_PHONE?.trim() || "+91 9778414201",
+    whatsappInternational: process.env.NEXT_PUBLIC_FACTORY_WHATSAPP?.trim() || "919778414201",
+    email: process.env.NEXT_PUBLIC_FACTORY_EMAIL?.trim() || "ambienceinterio11@gmail.com",
   },
 
-  workingHours: [
-    { day: 'Monday – Saturday', hours: '9:00 AM – 7:00 PM' },
-    { day: 'Sunday', hours: 'Closed' },
-  ],
+  workingHours: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day) => ({
+    day,
+    hours: day === 'Sunday' ? 'Closed' : '8:30 AM – 6:30 PM',
+  })),
 
   social: {
-    instagram: process.env.NEXT_PUBLIC_FACTORY_INSTAGRAM?.trim() || '',
-    facebook: process.env.NEXT_PUBLIC_FACTORY_FACEBOOK?.trim() || '',
+    instagram: process.env.NEXT_PUBLIC_FACTORY_INSTAGRAM?.trim() || "https://www.instagram.com/ambienceinteriorsfactory/",
+    facebook: process.env.NEXT_PUBLIC_FACTORY_FACEBOOK?.trim() || "https://www.facebook.com/share/16g4sUZc2T/",
   },
 
   credits: 'Website by Triads Future',
-  foundedYear: '[YEAR]',
+
 } as const;
 
 const phoneDigits = siteConfig.contact.phone.replace(/[^+0-9]/g, '');

@@ -14,28 +14,30 @@ const commonsPhotos = [
 
 export default function PhotoCreditsPage() {
   return (
-    <section className="container-wide py-16 sm:py-24">
-      <h1 className="heading-lg">Photo Credits</h1>
-      <p className="mt-5 max-w-2xl text-muted-foreground">
-        Product and process photographs from Pexels and Wikimedia Commons are illustrative references.
-        The Wikimedia Commons files were resized and converted to WebP. The licenses below apply to the corresponding images.
-      </p>
-      <ul className="mt-8 grid max-w-2xl gap-4 text-sm">
-        {commonsPhotos.map(([title, file, author, license]) => (
-          <li key={file}>
-            <a className="font-semibold text-primary-dark underline underline-offset-4" href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}`}>{title}</a>
-            {' by '}{author}{' · '}
-            <a className="underline underline-offset-4" href={
-              license === 'zero/1.0'
-                ? 'https://creativecommons.org/publicdomain/zero/1.0/'
-                : `https://creativecommons.org/licenses/${license}/`
-            }>{license === 'zero/1.0' ? 'CC0 1.0' : `CC BY-SA ${license.split('/')[1]}`}</a>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-8 text-sm">
-        Additional stock photography is used under the <a className="font-semibold text-primary-dark underline underline-offset-4" href="https://www.pexels.com/license/">Pexels license</a>.
-      </p>
+    <section className="bg-brand-wash py-16 sm:py-24">
+      <div className="container-wide">
+        <h1 className="heading-lg">Photo Credits</h1>
+        <p className="mt-5 max-w-2xl text-muted-foreground">
+          Product and process photographs from Pexels and Wikimedia Commons are illustrative references.
+          The Wikimedia Commons files were resized and converted to WebP. The licenses below apply to the corresponding images.
+        </p>
+        <ul className="site-card mt-8 grid max-w-3xl gap-4 p-5 text-sm sm:p-7">
+          {commonsPhotos.map(([title, file, author, license]) => (
+            <li key={file}>
+              <a className="font-semibold text-primary-dark underline underline-offset-4" href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}`}>{title}</a>
+              {' by '}{author}{' · '}
+              <a className="underline underline-offset-4" href={
+                license === 'zero/1.0'
+                  ? 'https://creativecommons.org/publicdomain/zero/1.0/'
+                  : `https://creativecommons.org/licenses/${license}/`
+              }>{license === 'zero/1.0' ? 'CC0 1.0' : `CC BY-SA ${license.split('/')[1]}`}</a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 text-sm">
+          Additional stock photography is used under the <a className="font-semibold text-primary-dark underline underline-offset-4" href="https://www.pexels.com/license/">Pexels license</a>.
+        </p>
+      </div>
     </section>
   );
 }

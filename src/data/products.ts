@@ -44,9 +44,8 @@ export const products: Product[] = [
       'Edge banding',
     ],
     relatedSlugs: ['pergolas', 'partitions', 'gates', 'custom-components'],
-    seoTitle: 'Facade Manufacturing in Thiruvananthapuram | Ambience Interior Factory',
-    seoDescription:
-      'Custom-manufactured architectural facades with precision CNC and laser cutting. Ambience Interior Factory, Killipalam, Thiruvananthapuram.',
+    seoTitle: 'Laser Cut Facades in Trivandrum | Ambience Interior Factory',
+    seoDescription: 'Share a facade elevation and panel sizes for a custom CNC or laser cutting estimate. Visit Ambience Interior Factory in Killipalam, Trivandrum.',
   },
   {
     id: 2,
@@ -77,9 +76,8 @@ export const products: Product[] = [
       'Site visit',
     ],
     relatedSlugs: ['facades', 'balconies', 'handrails', 'custom-components'],
-    seoTitle: 'Pergola Manufacturing Kerala | Ambience Interior Factory',
-    seoDescription:
-      'Custom pergola components manufactured with precision cutting and fabrication. Ambience Interior Factory, Thiruvananthapuram.',
+    seoTitle: 'Custom Pergolas in Trivandrum | Ambience Interior Factory',
+    seoDescription: 'Plan a pergola with your terrace dimensions, preferred pattern and material. Visit Ambience Interior Factory in Killipalam, Trivandrum.',
   },
   {
     id: 3,
@@ -110,9 +108,8 @@ export const products: Product[] = [
       'Mini fixing',
     ],
     relatedSlugs: ['living-interiors', 'bedroom-interiors', 'partitions', 'cnc-cuttings'],
-    seoTitle: 'Pooja Unit Manufacturing Trivandrum | Ambience Interior Factory',
-    seoDescription:
-      'Custom pooja unit components with CNC cutting and fine finishing. Ambience Interior Factory, Killipalam, Thiruvananthapuram.',
+    seoTitle: 'Pooja Units and Prayer Cabinets in Trivandrum | Ambience Interior Factory',
+    seoDescription: 'Explore custom prayer units with decorative screens, shelves and storage. Visit Ambience Interior Factory in Killipalam, Trivandrum.',
   },
   {
     id: 4,
@@ -143,9 +140,8 @@ export const products: Product[] = [
       'Mini fixing',
     ],
     relatedSlugs: ['facades', 'pooja-units', 'living-interiors', 'custom-components'],
-    seoTitle: 'Partition Manufacturing Kerala | Ambience Interior Factory',
-    seoDescription:
-      'Custom partition panels and frameworks with precision cutting and edge banding. Ambience Interior Factory, Thiruvananthapuram.',
+    seoTitle: 'CNC Room Partitions in Trivandrum | Ambience Interior Factory',
+    seoDescription: 'Choose a decorative partition for your living room, dining area or office. Visit Ambience Interior Factory in Killipalam, Trivandrum.',
   },
   {
     id: 5,
@@ -176,9 +172,8 @@ export const products: Product[] = [
       'Site visit',
     ],
     relatedSlugs: ['handrails', 'pergolas', 'gates', 'facades'],
-    seoTitle: 'Balcony Component Manufacturing | Ambience Interior Factory',
-    seoDescription:
-      'Balcony frameworks and panels with laser cutting and fabrication. Ambience Interior Factory, Thiruvananthapuram, Kerala.',
+    seoTitle: 'Balcony Panels in Trivandrum | Ambience Interior Factory',
+    seoDescription: 'Request custom balcony panels based on your measurements and design. Visit Ambience Interior Factory in Killipalam, Trivandrum.',
   },
   {
     id: 6,
@@ -209,9 +204,8 @@ export const products: Product[] = [
       'Site visit',
     ],
     relatedSlugs: ['balconies', 'gates', 'pergolas', 'custom-components'],
-    seoTitle: 'Handrail Manufacturing Thiruvananthapuram | Ambience Interior Factory',
-    seoDescription:
-      'Precision-cut handrail components with laser cutting and fabrication. Ambience Interior Factory, Kerala.',
+    seoTitle: 'Custom Handrails in Trivandrum | Ambience Interior Factory',
+    seoDescription: 'Discuss handrail materials, staircase measurements and finishing options. Visit Ambience Interior Factory in Killipalam, Trivandrum.',
   },
   {
     id: 7,
@@ -242,9 +236,8 @@ export const products: Product[] = [
       'Site visit',
     ],
     relatedSlugs: ['handrails', 'balconies', 'facades', 'custom-components'],
-    seoTitle: 'Gate Manufacturing Kerala | Ambience Interior Factory',
-    seoDescription:
-      'Custom gate panels and frameworks with laser-cut detailing. Ambience Interior Factory, Thiruvananthapuram.',
+    seoTitle: 'Laser Cut Gates in Trivandrum | Ambience Interior Factory',
+    seoDescription: 'Send your gate dimensions and preferred metal cutting pattern for a quote. Visit Ambience Interior Factory in Killipalam, Trivandrum.',
   },
   {
     id: 8,
@@ -275,9 +268,8 @@ export const products: Product[] = [
       'Mini fixing',
     ],
     relatedSlugs: ['living-interiors', 'kitchen-interiors', 'bedroom-interiors', 'pooja-units'],
-    seoTitle: 'Dining Interior Manufacturing Trivandrum | Ambience Interior Factory',
-    seoDescription:
-      'Dining interior components with CNC cutting, lamination and edge banding. Ambience Interior Factory, Kerala.',
+    seoTitle: 'Dining Rooms and Crockery Units in Trivandrum | Ambience Interior Factory',
+    seoDescription: 'Plan a dining area with fitted crockery storage, glass displays and open shelves. Visit Ambience Interior Factory in Killipalam, Trivandrum.',
   },
   {
     id: 9,
@@ -308,9 +300,8 @@ export const products: Product[] = [
       'Mini fixing',
     ],
     relatedSlugs: ['dining-interiors', 'bedroom-interiors', 'kitchen-interiors', 'pooja-units'],
-    seoTitle: 'Living Interior Manufacturing Kerala | Ambience Interior Factory',
-    seoDescription:
-      'Living room components with CNC cutting and lamination. Ambience Interior Factory, Thiruvananthapuram.',
+    seoTitle: 'Living Rooms and TV Units in Trivandrum | Ambience Interior Factory',
+    seoDescription: 'Explore TV wall panels, floating consoles and built-in living room storage. Visit Ambience Interior Factory in Killipalam, Trivandrum.',
   },
   {
     id: 10,
@@ -341,9 +332,8 @@ export const products: Product[] = [
       'Mini fixing',
     ],
     relatedSlugs: ['living-interiors', 'dining-interiors', 'kitchen-interiors', 'pooja-units'],
-    seoTitle: 'Bedroom Interior Manufacturing Trivandrum | Ambience Interior Factory',
-    seoDescription:
-      'Bedroom interior components with precision cutting and lamination. Ambience Interior Factory, Kerala.',
+    seoTitle: 'Bedroom Interiors and Wardrobes in Trivandrum | Ambience Interior Factory',
+    seoDescription: 'Plan fitted wardrobes, dressing units and a study desk around your bedroom layout. Visit Ambience Interior Factory in Killipalam, Trivandrum.',
   },
   {
     id: 11,
@@ -374,9 +364,8 @@ export const products: Product[] = [
       'Mini fixing',
     ],
     relatedSlugs: ['dining-interiors', 'living-interiors', 'bedroom-interiors', 'custom-components'],
-    seoTitle: 'Kitchen Interior Manufacturing Kerala | Ambience Interior Factory',
-    seoDescription:
-      'Modular kitchen components with panel cutting and edge banding. Ambience Interior Factory, Thiruvananthapuram.',
+    seoTitle: 'Modular Kitchens in Trivandrum | Ambience Interior Factory',
+    seoDescription: 'Explore modular kitchen cabinets, laminate finishes, storage and panel options. Visit Ambience Interior Factory in Killipalam, Trivandrum.',
   },
   {
     id: 12,
@@ -407,9 +396,8 @@ export const products: Product[] = [
       'Cutting list preparation',
     ],
     relatedSlugs: ['custom-components', 'facades', 'partitions', 'pooja-units'],
-    seoTitle: 'CNC Cutting in Trivandrum | Ambience Interior Factory',
-    seoDescription:
-      'Non-metal CNC router cutting and metal fiber laser cutting in Thiruvananthapuram. Ambience Interior Factory, Kerala.',
+    seoTitle: 'Decorative CNC Panels in Trivandrum | Ambience Interior Factory',
+    seoDescription: 'Compare routed MDF and plywood designs with laser cut metal screens. Visit Ambience Interior Factory in Killipalam, Trivandrum.',
   },
   {
     id: 13,
@@ -440,9 +428,8 @@ export const products: Product[] = [
       'Mini fixing',
     ],
     relatedSlugs: ['cnc-cuttings', 'facades', 'partitions', 'pooja-units'],
-    seoTitle: 'Custom Component Manufacturing Kerala | Ambience Interior Factory',
-    seoDescription:
-      'Bespoke interior components manufactured to specification. Ambience Interior Factory, Thiruvananthapuram, Kerala.',
+    seoTitle: 'Custom Furniture Components in Trivandrum | Ambience Interior Factory',
+    seoDescription: 'Order cabinet parts and made-to-size furniture components from your drawings. Visit Ambience Interior Factory in Killipalam, Trivandrum.',
   },
 ];
 

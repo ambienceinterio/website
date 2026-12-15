@@ -23,16 +23,16 @@ export function CTASection({
   const { openModal } = useEstimateModal();
 
   return (
-    <section className="border-b border-border/20 bg-charcoal py-20 text-charcoal-foreground sm:py-28">
+    <section data-tone="dark" className="border-b border-border/20 bg-charcoal py-20 text-charcoal-foreground sm:py-28">
       <div className="container-wide">
         <Reveal className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/80">
             Get Started
           </p>
-          <h2 className="heading-lg mt-3 text-white uppercase tracking-tight">
+          <h2 className="heading-lg mt-3 text-balance text-white uppercase tracking-tight">
             {title}
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-white/70 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
             {description}
           </p>
 
@@ -41,7 +41,7 @@ export function CTASection({
             {primaryHref ? (
               <a
                 href={primaryHref}
-                className="inline-flex h-12 w-full items-center justify-center gap-2 border border-teal bg-primary-dark px-7 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all hover:bg-foreground sm:w-auto"
+                className="site-action h-12 w-full px-7 hover:bg-white hover:text-primary-dark sm:w-auto"
               >
                 {primaryLabel}
                 <ArrowRight className="h-4 w-4" />
@@ -50,7 +50,7 @@ export function CTASection({
               <button
                 type="button"
                 onClick={openModal}
-                className="inline-flex h-12 w-full items-center justify-center gap-2 border border-teal bg-primary-dark px-7 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all hover:bg-foreground active:scale-[0.98] sm:w-auto"
+                className="site-action h-12 w-full px-7 hover:bg-white hover:text-primary-dark sm:w-auto"
               >
                 {primaryLabel}
                 <ArrowRight className="h-4 w-4" />
@@ -63,9 +63,9 @@ export function CTASection({
               href={buildWhatsAppLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 w-full items-center justify-center gap-2 border border-white/30 bg-transparent px-7 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all hover:border-white/60 hover:bg-white/10 active:scale-[0.98] sm:w-auto"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-white/30 bg-transparent px-7 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all hover:border-white/60 hover:bg-white/10 active:scale-[0.98] sm:w-auto"
             >
-              <MessageCircle className="h-4 w-4 text-[#25D366]" />
+              <MessageCircle className="h-4 w-4" />
               <span>{whatsappLabel}</span>
               <ArrowRight className="h-4 w-4 opacity-70" />
             </a>

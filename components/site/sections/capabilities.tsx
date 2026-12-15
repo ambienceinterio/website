@@ -3,7 +3,6 @@
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence, useMotionValueEvent, useScroll, useTransform } from 'motion/react';
 import { DynamicImage } from '@/components/site/dynamic-image';
-import { serviceImages } from '@/config/images';
 
 const capabilities = [
   {
@@ -11,42 +10,47 @@ const capabilities = [
     name: 'Non-Metal CNC Router Cutting',
     description:
       'Precision routing for MDF, plywood, acrylic and compatible sheet materials. From decorative patterns to structural profiles.',
-    image: serviceImages['non-metal-cnc-router-cutting'],
+    image: '/images/cnc-router-factory-floor.png',
   },
   {
     num: '02',
     name: 'Metal Fiber Laser Cutting',
     description:
       'Clean, accurate laser cutting for metal components and custom fabrication across a range of thicknesses and profiles.',
-    image: serviceImages['metal-fiber-laser-cutting'],
+    image: '/images/metal-fiber-laser-sparks.png',
+    position: 'object-[40%_65%]',
   },
   {
     num: '03',
     name: 'Panel Sheet Cutting',
     description:
       'Accurate cutting to specified dimensions and cutting lists, reducing waste and improving assembly fit.',
-    image: serviceImages['panel-sheet-cutting'],
+    image: '/images/panel-sheet-cutting-workshop.png',
+    position: 'object-[32%_40%]',
   },
   {
     num: '04',
     name: 'Edge Banding',
     description:
       'We apply and trim edge banding for flush corners and a clean, durable finish on exposed panel edges.',
-    image: serviceImages['edge-banding'],
+    image: '/images/edge-banding-machine.png',
+    position: 'object-[58%_55%]',
   },
   {
     num: '05',
     name: 'Mica Lamination / Pressing',
     description:
       'Controlled lamination and pressing for consistent adhesion and smooth surface finishes across components.',
-    image: serviceImages['mica-lamination-pressing'],
+    image: '/images/mica-lamination-cold-press.png',
+    position: 'object-[54%_58%]',
   },
   {
     num: '06',
-    name: 'Mini Fixing',
+    name: 'Panelsaw Sheet Cutting',
     description:
-      'Precision component preparation and mini-fix solutions for reliable on-site assembly and long-term performance.',
-    image: serviceImages['mini-fixing'],
+      'We use a sliding table saw to cut plywood and MDF to your cutting list, giving cabinet panels, shelves and wardrobe doors clean, square edges.',
+    image: '/images/panelsaw-sheet-cutting.png',
+    position: 'object-[54%_center]',
   },
 ];
 
@@ -92,7 +96,7 @@ export function CapabilitiesSection() {
                 fill
                 sizes="100vw"
                 className="h-full w-full"
-                imgClassName="object-[60%_center]"
+                imgClassName={opening ? 'object-[60%_center]' : selected.position ?? 'object-[60%_center]'}
               />
               {opening && (
                 <>
@@ -103,7 +107,7 @@ export function CapabilitiesSection() {
                       fill
                       sizes="100vw"
                       className="h-full w-full"
-                      imgClassName="object-[60%_center]"
+                      imgClassName={capabilities[1].position}
                     />
                   </motion.div>
                   <motion.div
